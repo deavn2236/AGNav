@@ -1,96 +1,111 @@
 'use strict';
+
 const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => [...document.querySelectorAll(selector)];
-let categoryIndex = 0, exampleIndex = 0;
-const examplePath = (number) => `static/images/examples/${String(number).padStart(2,'0')}.webp`;
 
-const tablist = $('.category-tabs');
-AGNAV_CATEGORIES.forEach((category,index) => {
+function imageButton(path, alt, width, height, label) {
   const button = document.createElement('button');
-  button.type = 'button'; button.id = `tab-${category.id}`;
-  button.setAttribute('role','tab'); button.setAttribute('aria-controls','example-panel');
-  button.textContent = category.name;
-  button.addEventListener('click', () => { categoryIndex = index; exampleIndex = 0; renderExample(); });
-  button.addEventListener('keydown', (event) => {
-    const keys = ['ArrowLeft','ArrowRight','Home','End'];
-    if (!keys.includes(event.key)) return;
-    event.preventDefault();
-    categoryIndex = event.key === 'Home' ? 0 : event.key === 'End' ? AGNAV_CATEGORIES.length-1 : (categoryIndex + (event.key === 'ArrowRight' ? 1 : -1) + AGNAV_CATEGORIES.length) % AGNAV_CATEGORIES.length;
-    exampleIndex = 0; renderExample(); tablist.children[categoryIndex].focus();
+  button.type = 'button';
+  button.className = 'zoom-image';
+  button.dataset.full = path;
+  button.setAttribute('aria-label', label);
+  const img = document.createElement('img');
+  img.src = path;
+  img.alt = alt;
+  img.width = width;
+  img.height = height;
+  img.loading = 'lazy';
+  button.append(img);
+  return button;
+}
+
+// All environments are displayed together, as the source of the dataset.
+for (let index = 1; index <= 8; index++) {
+  const path = `static/images/scenes/${String(index).padStart(2, '0')}.webp`;
+  $('.environment-mosaic').append(imageButton(
+    path,
+    `Top-down reconstruction of HM3D simulation environment ${index}.`,
+    400, 350,
+    `Enlarge simulation environment ${index}`
+  ));
+}
+
+// Every category and every reference–target pair is visible simultaneously.
+const examplePath = (number) => `static/images/examples/${String(number).padStart(2, '0')}.webp`;
+AGNAV_CATEGORIES.forEach((category) => {
+  const anchor = document.createElement('a');
+  anchor.href = `#category-${category.id}`;
+  anchor.textContent = category.name;
+  $('.category-index').append(anchor);
+
+  const section = document.createElement('section');
+  section.className = 'example-category';
+  section.id = `category-${category.id}`;
+  section.setAttribute('aria-labelledby', `title-${category.id}`);
+
+  const heading = document.createElement('div');
+  heading.className = 'category-heading';
+  const title = document.createElement('h3');
+  title.id = `title-${category.id}`;
+  title.textContent = category.name;
+  const group = document.createElement('span');
+  group.className = 'category-group';
+  group.textContent = category.group;
+  heading.append(title, group);
+  const grid = document.createElement('div');
+  grid.className = 'example-grid';
+
+  category.examples.forEach((example, index) => {
+    const article = document.createElement('article');
+    article.className = 'example-card';
+    article.setAttribute('aria-label', `${category.name}: ${example.text}`);
+    const labels = document.createElement('div');
+    labels.className = 'pair-labels';
+    const referenceLabel = document.createElement('span');
+    referenceLabel.className = 'reference-text';
+    referenceLabel.textContent = 'Reference image';
+    const targetLabel = document.createElement('span');
+    targetLabel.className = 'target-text';
+    targetLabel.textContent = 'Target image';
+    labels.append(referenceLabel, targetLabel);
+
+    const pair = document.createElement('div');
+    pair.className = 'example-pair';
+    const referencePath = example.paper ? `static/images/examples/paper-${category.id}-reference.webp` : examplePath(example.ref);
+    const targetPath = example.paper ? `static/images/examples/paper-${category.id}-target.webp` : examplePath(example.target);
+    pair.append(
+      imageButton(referencePath, example.altRef, 640, 480, `Enlarge ${category.name.toLowerCase()} reference image ${index + 1}`),
+      imageButton(targetPath, example.altTarget, 640, 480, `Enlarge ${category.name.toLowerCase()} target image ${index + 1}`)
+    );
+    const instruction = document.createElement('div');
+    instruction.className = 'example-instruction';
+    const label = document.createElement('span');
+    label.className = 'instruction-label';
+    label.textContent = 'Modification text';
+    const text = document.createElement('p');
+    text.textContent = `“${example.text}”`;
+    instruction.append(label, text);
+    article.append(labels, pair, instruction);
+    grid.append(article);
   });
-  tablist.append(button);
-});
-function renderExample() {
-  const category = AGNAV_CATEGORIES[categoryIndex], example = category.examples[exampleIndex];
-  [...tablist.children].forEach((tab,index) => { tab.setAttribute('aria-selected', String(index === categoryIndex)); tab.tabIndex = index === categoryIndex ? 0 : -1; });
-  $('#example-panel').setAttribute('aria-labelledby',`tab-${category.id}`);
-  $('#example-group').textContent = category.group;
-  $('#example-title').textContent = category.description;
-  $('#example-count').textContent = `${exampleIndex+1} / ${category.examples.length}`;
-  $('#example-instruction').textContent = `“${example.text}”`;
-  $('#example-provenance').textContent = example.paper ? 'Instruction reproduced from the manuscript’s seven-category overview.' : 'Additional illustrative instruction written for this supplied image pair.';
-  const referencePath = example.paper ? `static/images/examples/paper-${category.id}-reference.webp` : examplePath(example.ref);
-  const targetPath = example.paper ? `static/images/examples/paper-${category.id}-target.webp` : examplePath(example.target);
-  $('#example-reference').src = referencePath; $('#example-reference').alt = example.altRef;
-  $('#example-target').src = targetPath; $('#example-target').alt = example.altTarget;
-  $('#reference-zoom').dataset.full = referencePath; $('#target-zoom').dataset.full = targetPath;
-  $('#previous-example').disabled = category.examples.length < 2; $('#next-example').disabled = category.examples.length < 2;
-}
-$('#previous-example').addEventListener('click', () => { exampleIndex = (exampleIndex - 1 + AGNAV_CATEGORIES[categoryIndex].examples.length) % AGNAV_CATEGORIES[categoryIndex].examples.length; renderExample(); });
-$('#next-example').addEventListener('click', () => { exampleIndex = (exampleIndex + 1) % AGNAV_CATEGORIES[categoryIndex].examples.length; renderExample(); });
-renderExample();
-
-const sceneDescriptions = {
-  topdown:['Top-down textured reconstruction of an indoor HM3D scene.','A textured top-down view connects individual target objects to the surrounding indoor layout.'],
-  'scene-3d':['An oblique 3D reconstruction of the indoor simulation scene.','An oblique reconstruction shows room structure and the spatial context of target instances.'],
-  semantic:['A semantic map with distinct colors for annotated scene objects.','Semantic annotations provide object-level scene information for benchmark construction.'],
-  occupancy:['A binary occupancy map showing the navigable floor layout.','The occupancy view abstracts the indoor layout into free space and obstacles.']
-};
-$$('[data-scene]').forEach(button => button.addEventListener('click', () => {
-  $$('[data-scene]').forEach(b => {b.classList.toggle('active',b===button); b.setAttribute('aria-pressed',String(b===button));});
-  const scene = button.dataset.scene; $('#scene-image').src=`static/images/${scene}.webp`; $('#scene-image').alt=sceneDescriptions[scene][0]; $('#scene-description').textContent=sceneDescriptions[scene][1];
-}));
-for (let index=1; index<=8; index++) {
-  const button = document.createElement('button'); button.className='zoom-image';
-  button.dataset.full=`static/images/scenes/${String(index).padStart(2,'0')}.webp`;
-  button.setAttribute('aria-label',`Enlarge additional simulation scene ${index}`);
-  const img=document.createElement('img'); img.src=button.dataset.full; img.alt=`Top-down reconstruction of additional indoor simulation scene ${index}.`; img.loading='lazy'; img.width=400; img.height=350;
-  button.append(img); $('.scene-gallery').append(button);
-}
-
-function renderChart(metric) {
-  const metricIndex=metric==='sr'?0:1;
-  const sorted=[...AGNAV_RESULTS].sort((a,b)=>b.values[7][metricIndex]-a.values[7][metricIndex]);
-  $('#performance-chart').replaceChildren();
-  sorted.forEach(row => {
-    const value=row.values[7][metricIndex];
-    const item=document.createElement('div'); item.className=`chart-row${row.ours?' ours':''}`;
-    const label=document.createElement('div'); label.className='chart-label'; const name=document.createElement('strong');name.textContent=row.name;const input=document.createElement('span');input.textContent=row.input;label.append(name,input);
-    const track=document.createElement('div');track.className='bar-track'; const bar=document.createElement('div');bar.className='bar-fill';bar.style.width=`${value/60*100}%`;track.append(bar);
-    const number=document.createElement('span');number.className='bar-value';number.textContent=`${value.toFixed(1)}%`;
-    item.append(label,track,number);$('#performance-chart').append(item);
-  });
-  $('#performance-chart').setAttribute('aria-label',`${metric==='sr'?'Success rate':'SPL'} for ten benchmark configurations, in percent`);
-  $('#metric-description').textContent=metric==='sr'?'Success rate (SR): percentage of successful navigation episodes. Higher is better.':'Success weighted by Path Length (SPL): success adjusted for navigation path efficiency. Higher is better.';
-}
-$$('[data-metric]').forEach(button=>button.addEventListener('click',()=>{ $$('[data-metric]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});renderChart(button.dataset.metric); }));
-renderChart('sr');
-AGNAV_RESULTS.forEach(row=>{
-  const tr=document.createElement('tr');if(row.ours)tr.className='ours';
-  const th=document.createElement('th');th.scope='row';th.textContent=`${row.name} (${row.input})`;tr.append(th);
-  row.values.forEach(pair=>{const td=document.createElement('td');td.textContent=pair.map(n=>n.toFixed(1)).join(' / ');tr.append(td);});
-  $('#results-table-body').append(tr);
+  section.append(heading, grid);
+  $('#example-categories').append(section);
 });
 
-const dialog=$('#image-dialog'); let imageTrigger=null;
-document.addEventListener('click',event=>{
-  const button=event.target.closest('.zoom-image');if(!button || !button.dataset.full)return;
-  imageTrigger=button;$('#dialog-image').src=button.dataset.full;$('#dialog-image').alt=button.querySelector('img').alt;$('#dialog-caption').textContent=button.querySelector('img').alt;dialog.showModal();
+const dialog = $('#image-dialog');
+let imageTrigger = null;
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('.zoom-image');
+  if (!button?.dataset.full) return;
+  imageTrigger = button;
+  const alt = button.querySelector('img').alt;
+  $('#dialog-image').src = button.dataset.full;
+  $('#dialog-image').alt = alt;
+  $('#dialog-original').href = button.dataset.full;
+  $('#dialog-caption').textContent = alt;
+  dialog.showModal();
 });
-$('.dialog-close').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
-dialog.addEventListener('close',()=>{if(imageTrigger)imageTrigger.focus({preventScroll:true});});
-$('#copy-citation').addEventListener('click',async()=>{
-  try {await navigator.clipboard.writeText($('#bibtex-code').textContent);$('#copy-status').textContent='BibTeX copied.';}
-  catch {const range=document.createRange();range.selectNodeContents($('#bibtex-code'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);$('#copy-status').textContent='Citation selected. Use your browser’s Copy command.';}
+$('.dialog-close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', (event) => {
+  if (event.target === dialog) dialog.close();
 });
+dialog.addEventListener('close', () => imageTrigger?.focus({ preventScroll: true }));

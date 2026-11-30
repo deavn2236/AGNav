@@ -20,19 +20,21 @@ In repository **Settings → Pages**, choose **Deploy from a branch**, select **
 
 ## Edit the page
 
-- `index.html`: page text, anonymous metadata, paper link, video, citation.
+- `index.html`: section order, page text, anonymous metadata, paper link, video, and original manuscript result images.
 - `static/css/index.css`: responsive layout and visual design.
-- `static/js/data.js`: reference/target pairings, modification instructions, and manuscript Table 1 values.
-- `static/js/index.js`: category tabs, example selection, scene views, accessible image viewer, metric switching, and citation copy.
+- `static/js/data.js`: reference/target pairings and modification instructions for seven categories, with two examples each.
+- `static/js/index.js`: the expanded example gallery, environment mosaic, and accessible image viewer.
 - `static/pdfs/paper.pdf`: the supplied final manuscript, with review annotations and identity-bearing metadata removed; manuscript content preserved.
 
-The first example in each of the seven categories uses the modification instruction from Figure 3 of the final manuscript verbatim. The chair teaser preserves the material-change instruction shown in the supplied navigation visualization. Additional examples use illustrative instructions written to match the supplied image pairs; they are not presented as recovered dataset annotations. Target images are shown only for explanation and are not agent inputs.
+The page presents motivation, abstract, an environment-to-dataset overview, dataset construction, all seven example categories, the baseline method, navigation demonstrations, and original manuscript result tables, in that order. All examples and the abstract are expanded. On desktop, each category shows two paired-image examples per row; on smaller screens they stack. There is no bibliography or BibTeX section.
 
-Dataset statistics, benchmark results, and all four manuscript diagrams are based on the supplied final six-page manuscript, rather than the older manuscript directory. Approximately 6.88M navigation episodes is the manuscript's rounded count; its construction diagram reports 6,876,628. Evaluation uses 979 episodes in 36 unseen scenes. The 19.7 percentage point SR comparison refers to Table 1, not the separately adapted methods in Table 2.
+The opening motivation uses the supplied horizontal `motivation.pdf`; the mobile layout stacks its two panels for readability. The environment-to-dataset composition combines eight supplied scene reconstructions with manuscript statistics. The first example in each of the seven categories preserves both the images and the modification instruction from Figure 3 of the final manuscript. Additional examples use illustrative instructions written to match the supplied image pairs; they are not presented as recovered dataset annotations. Target images are shown only for explanation and are not agent inputs.
+
+Dataset statistics, construction and baseline diagrams, category examples, and all result tables are based on the supplied final six-page manuscript, rather than the older manuscript directory. Approximately 6.88M navigation episodes is the manuscript's rounded count; its construction diagram reports 6,876,628. Evaluation uses 979 episodes in 36 unseen scenes. The results section contains direct, high-resolution renders of the manuscript's three tables, with their captions and values unchanged; no extra result charts are generated.
 
 ## Anonymity
 
-The visible page, citation, PDF metadata, and asset names omit author and institution identifiers. No analytics or third-party runtime requests are included. Search indexing is disabled in page metadata and `robots.txt`. Repository ownership and the GitHub Pages domain remain visible through GitHub; this website does not anonymize the hosting account.
+The visible page, PDF metadata, and asset names omit author and institution identifiers. No analytics or third-party runtime requests are included. Search indexing is disabled in page metadata and `robots.txt`. Repository ownership and the GitHub Pages domain remain visible through GitHub; this website does not anonymize the hosting account.
 
 ## Credits and rights
 

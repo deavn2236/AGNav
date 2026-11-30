@@ -11,8 +11,7 @@
   <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
-  <link rel="preload" href="static/images/chair-reference.webp" as="image">
-  <link rel="preload" href="static/images/chair-target.webp" as="image">
+  <link rel="preload" href="static/images/figures/motivation-wide.webp" as="image">
   <script defer src="static/js/data.js"></script>
   <script defer src="static/js/index.js"></script>
 </head>
@@ -20,92 +19,188 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="nav-wrap">
-      <a class="brand" href="#overview" aria-label="AGNav home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26 14 6l12 20H5Z"/><path d="m14 6 2 14 10 6M5 26l11-6"/><circle cx="16" cy="20" r="3"/></svg>AGNav<span class="brand-divider">/</span><span class="brand-sub">AGNBench</span></a>
-      <nav aria-label="Main navigation"><a href="#examples">Examples</a><a href="#benchmark">Benchmark</a><a href="#baseline">Baseline</a><a href="#results">Results</a></nav>
+      <a class="brand" href="#overview" aria-label="AGNav home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26 14 6l12 20H5Z"/><path d="m14 6 2 14 10 6M5 26l11-6"/><circle cx="16" cy="20" r="3"/></svg>
+        AGNav<span class="brand-divider">/</span><span class="brand-sub">AGNBench</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#benchmark">Benchmark</a>
+        <a href="#examples">Examples</a>
+        <a href="#baseline">Baseline</a>
+        <a href="#demo">Navigation</a>
+        <a href="#results">Results</a>
+      </nav>
       <a class="nav-paper" href="static/pdfs/paper.pdf" target="_blank" rel="noopener">Read paper</a>
     </div>
   </header>
+
   <main id="main">
-    <section class="hero-section" id="overview">
+    <section class="hero-section" id="overview" aria-labelledby="paper-title">
       <div class="container page-container">
-        <p class="eyebrow">Visual references + relative language modifications</p>
-        <h1 class="publication-title"><span>AGNBench:</span> Benchmarking Ambiguous Goal Navigation with Visual References and Relative Language Modifications</h1>
+        <p class="eyebrow">Ambiguous Goal Navigation</p>
+        <h1 id="paper-title" class="publication-title"><span>AGNBench:</span> Benchmarking Ambiguous Goal Navigation with Visual References and Relative Language Modifications</h1>
         <p class="authors">Anonymous Authors</p>
-        <p class="hero-description">Find the object you mean.<br>Even when the reference shows something a little different.</p>
         <div class="publication-links">
           <a class="button is-dark" href="static/pdfs/paper.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Zm8 0v5h4M9 12h6m-6 4h6"/></svg>Paper</a>
-          <a class="button is-light" href="#examples">Explore examples</a>
+          <a class="button is-light" href="#examples">Dataset examples</a>
           <a class="button is-light" href="#demo">Navigation demo</a>
         </div>
-        <div class="goal-teaser">
-          <figure class="teaser-image reference"><div class="image-heading"><span class="label-dot"></span>Reference image <span class="image-tag">Given to the agent</span></div><img src="static/images/chair-reference.webp" width="640" height="480" alt="An office chair with woven terracotta linen upholstery at a wooden desk."><figcaption>An approximate visual reference</figcaption></figure>
-          <div class="teaser-instruction"><span class="small-label">Modification text</span><svg class="edit-symbol" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 13h18M10 23h12M10 33h8m6-1 13-17 5 4-13 17-7 3 2-7Z"/></svg><p>“Change the material of the chair’s backrest and seat from woven terracotta linen back to smooth black leather.”</p><span class="teaser-note">Preserve the visual identity.<br>Apply the requested change.</span></div>
-          <figure class="teaser-image target"><div class="image-heading"><span class="label-dot"></span>Intended target <span class="image-tag">To be found</span></div><img src="static/images/chair-target.webp" width="640" height="480" alt="The corresponding office chair with smooth black leather upholstery."><figcaption>The instance to navigate to</figcaption></figure>
-        </div>
-        <p class="teaser-caption">In <strong>Ambiguous Goal Navigation (AGNav)</strong>, the reference image and modification text jointly specify the goal.<br>The target image is shown here for explanation; it is never provided to the navigating agent.</p>
-        <div class="stats-strip" aria-label="Benchmark statistics"><div><strong>6.88M</strong><span>navigation episodes</span></div><div><strong>181</strong><span>HM3D scenes</span></div><div><strong>4,744</strong><span>goal variants</span></div><div><strong>7</strong><span>modification categories</span></div></div>
+        <figure class="motivation-figure" id="motivation">
+          <button class="zoom-image motivation-wide" data-full="static/images/figures/motivation-wide.webp" aria-label="Enlarge the motivation diagram">
+            <img src="static/images/figures/motivation-wide.webp" width="1671" height="985" fetchpriority="high" alt="A user supplies a blue patterned jacket reference and asks for a dark green jacket hanging near the bedroom closet. ObjectNav lacks instance specificity, while image-only navigation can match the outdated reference. The correct target must satisfy both the visual reference and relative language modification.">
+          </button>
+          <div class="motivation-mobile">
+            <button class="zoom-image" data-full="static/images/figures/motivation-wide.webp" aria-label="Enlarge the motivation inputs and task comparison"><img src="static/images/figures/motivation-inputs.webp" width="734" height="985" alt="The visual reference and request for a dark green jacket near the bedroom closet, compared with object-only and image-only goals."></button>
+            <button class="zoom-image" data-full="static/images/figures/motivation-wide.webp" aria-label="Enlarge the motivation scene and target disambiguation"><img src="static/images/figures/motivation-scene.webp" width="938" height="985" alt="The navigation scene with the intended green jacket and visually similar distractors. The correct goal combines the reference image and modification text."></button>
+          </div>
+          <figcaption><strong>Navigate to the intended target, even when the reference is approximate.</strong> AGNav combines a visual reference with a relative language modification to distinguish the right instance from similar distractors.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="section abstract-section" aria-labelledby="abstract-title"><div class="container reading-width"><p class="eyebrow">The task</p><h2 id="abstract-title">A reference is a starting point.</h2><p class="section-intro">The goal is the reference <em>with a change</em>. An agent must keep the relevant visual details while reasoning about what should be different.</p>
-      <details class="abstract-details"><summary>Read the abstract</summary><p>Embodied navigation typically specifies explicit goals through object categories, language, or images. In practice, users may not have an image of the specific object instance they want a robot to find. Instead, they may provide an image of a visually similar object from the same category and describe in language how the desired object differs from it. We formulate this setting as Ambiguous Goal Navigation (AGNav), where an agent uses the reference image and modification instruction to identify and reach the target instance in an unseen environment. We further construct AGNBench, a large-scale benchmark based on HM3D, comprising 6.8 million navigation episodes across seven categories of attribute and contextual modifications. Leveraging multimodal large language models, we synthesize diverse reference images and corresponding modification instructions based on target instances in the reconstructed 3D scenes. By systematically evaluating representative navigation methods under a unified protocol, we reveal the limitations of existing approaches and establish reference results for assessing future advances in ambiguous goal navigation.</p></details>
-      <figure class="paper-figure motivation"><button class="zoom-image" data-full="static/images/figures/motivation.webp" aria-label="Enlarge the task motivation diagram"><img src="static/images/figures/motivation.webp" width="1016" height="1088" loading="lazy" alt="Motivation diagram: a reference jacket and a request to make it dark green distinguish the intended target from visually similar distractors."></button><figcaption>Matching the reference alone can select the wrong instance. Relative language specifies which differences matter.</figcaption></figure>
-    </div></section>
-
-    <section class="section section-tinted" id="examples" aria-labelledby="examples-title"><div class="container page-container">
-      <div class="section-heading"><div><p class="eyebrow">Explore the goal space</p><h2 id="examples-title">One reference. A precise difference.</h2></div><p>Seven kinds of changes, from object appearance to relationships with the surrounding scene.</p></div>
-      <div class="category-tabs" role="tablist" aria-label="Modification categories"></div>
-      <div id="example-panel" role="tabpanel" tabindex="0" aria-live="polite">
-        <div class="example-meta"><div><span id="example-group" class="category-group"></span><h3 id="example-title"></h3></div><div class="example-controls"><button id="previous-example" class="round-control" aria-label="Previous example">‹</button><span id="example-count"></span><button id="next-example" class="round-control" aria-label="Next example">›</button></div></div>
-        <div class="example-pair"><figure><div class="image-heading"><span class="reference-text">Reference image</span></div><button class="zoom-image" id="reference-zoom" aria-label="Enlarge reference image"><img id="example-reference" width="640" height="480" alt=""></button></figure><figure><div class="image-heading"><span class="target-text">Intended target</span></div><button class="zoom-image" id="target-zoom" aria-label="Enlarge target image"><img id="example-target" width="640" height="480" alt=""></button></figure></div>
-        <div class="modification-line"><span class="small-label">Modification text</span><p id="example-instruction"></p></div>
-        <p id="example-provenance" class="fine-print"></p>
+    <section class="section abstract-section" id="abstract" aria-labelledby="abstract-title">
+      <div class="container reading-width">
+        <h2 id="abstract-title">Abstract</h2>
+        <p>Embodied navigation typically specifies explicit goals through object categories, language, or images. In practice, users may not have an image of the specific object instance they want a robot to find. Instead, they may provide an image of a visually similar object from the same category and describe in language how the desired object differs from it. We formulate this setting as <strong>Ambiguous Goal Navigation (AGNav)</strong>, where an agent uses the reference image and modification instruction to identify and reach the target instance in an unseen environment. We further construct <strong>AGNBench</strong>, a large-scale benchmark based on HM3D, comprising 6.8 million navigation episodes across seven categories of attribute and contextual modifications. Leveraging multimodal large language models, we synthesize diverse reference images and corresponding modification instructions based on target instances in the reconstructed 3D scenes. By systematically evaluating representative navigation methods under a unified protocol, we reveal the limitations of existing approaches and establish reference results for assessing future advances in ambiguous goal navigation.</p>
       </div>
-      <p class="section-footnote">Target images are included for visual comparison. The agent receives only the reference image and modification instruction.</p>
-      <noscript><p>Enable JavaScript to explore all examples. The complete seven-category overview is available below.</p><img src="static/images/figures/categories.webp" alt="Seven modification categories and their reference-target pairs."></noscript>
-    </div></section>
+    </section>
 
-    <section class="section" id="benchmark" aria-labelledby="benchmark-title"><div class="container page-container">
-      <div class="section-heading"><div><p class="eyebrow">AGNBench</p><h2 id="benchmark-title">Grounded in navigable 3D worlds.</h2></div><p>Scene-grounded targets, generated visual references, and relative language instructions in reconstructed HM3D environments.</p></div>
-      <div class="scene-explorer"><div class="scene-view"><img id="scene-image" src="static/images/topdown.webp" width="1024" height="878" loading="lazy" alt="Top-down textured reconstruction of an indoor HM3D scene."></div><div class="scene-sidebar"><span class="small-label">Inside a simulation scene</span><h3>From appearance<br>to navigable space.</h3><p>Explore the scene through complementary views used to explain the benchmark and navigation setting.</p><div class="scene-buttons" role="group" aria-label="Scene representation"><button class="active" data-scene="topdown" aria-pressed="true">Textured floor plan</button><button data-scene="scene-3d" aria-pressed="false">3D reconstruction</button><button data-scene="semantic" aria-pressed="false">Semantic map</button><button data-scene="occupancy" aria-pressed="false">Occupancy map</button></div><p class="fine-print" id="scene-description">A textured top-down view connects individual target objects to the surrounding indoor layout.</p></div></div>
-      <div class="scene-gallery" aria-label="Additional reconstructed simulation scenes"></div>
-      <p class="section-footnote">A selection of the supplied simulation layouts. Views illustrate scene diversity; they are not additional evaluation results.</p>
-      <div class="dataset-facts"><div><strong>4,227</strong><span>physical target instances</span></div><div><strong>145 / 36</strong><span>train / test scenes</span></div><div><strong>979</strong><span>test episodes</span></div><div><strong>640 × 480</strong><span>reference &amp; target resolution</span></div></div>
-      <p class="object-categories">Object categories: <span>Chair</span><span>Sofa</span><span>Plant</span><span>Bed</span><span>Toilet</span><span>TV</span></p>
-      <div class="subsection-heading"><h3>How the benchmark is constructed</h3><p>Generate reachable episodes, analyze suitable changes, synthesize references, and check consistency.</p></div>
-      <figure class="paper-figure"><button class="zoom-image" data-full="static/images/figures/construction.webp" aria-label="Enlarge the dataset construction pipeline"><img src="static/images/figures/construction.webp" width="2092" height="852" loading="lazy" alt="Official AGNBench construction pipeline showing scene episode generation, analysis VLM, edit attribute allocation, generation VLM and dataset statistics."></button><figcaption>The construction pipeline in the manuscript. Quality control checks modification correctness, preservation of unaffected characteristics, and instruction consistency.</figcaption></figure>
-    </div></section>
+    <section class="section section-tinted" id="benchmark" aria-labelledby="benchmark-title">
+      <div class="container page-container">
+        <div class="section-heading">
+          <p class="eyebrow">The benchmark</p>
+          <h2 id="benchmark-title">From simulation environments to AGNBench</h2>
+          <p>Grounding visual references and relative instructions in diverse, navigable 3D environments.</p>
+        </div>
+        <figure class="benchmark-figure" aria-label="Multiple HM3D simulation environments generate AGNBench image-language goals and navigation episodes">
+          <div class="benchmark-flow">
+            <div class="environment-source">
+              <div class="figure-heading"><h3>HM3D environments</h3><span>181 scenes</span></div>
+              <div class="environment-mosaic" aria-label="Eight example reconstructed indoor environments"></div>
+              <div class="source-categories"><span>Chair</span><span>Sofa</span><span>Plant</span><span>Bed</span><span>Toilet</span><span>TV</span></div>
+              <p class="figure-note">Reconstructed indoor scenes with instance-level semantic annotations.</p>
+            </div>
+            <div class="generation-connector" aria-hidden="true">
+              <svg viewBox="0 0 90 40"><path d="M4 20h72m-12-12 13 12-13 12"/></svg>
+              <span>Scene-grounded<br>generation</span>
+            </div>
+            <div class="dataset-output">
+              <div class="figure-heading"><h3>AGNBench</h3><span>Image + language goals</span></div>
+              <div class="primary-stat"><strong>6.88<span>M</span></strong><span>navigation episodes</span></div>
+              <dl class="dataset-statistics">
+                <div><dt>4,227</dt><dd>physical targets</dd></div>
+                <div><dt>4,744</dt><dd>goal variants</dd></div>
+                <div><dt>7</dt><dd>modification categories</dd></div>
+                <div><dt>6</dt><dd>object categories</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="benchmark-protocol">
+            <div><strong>145 / 36</strong><span>train / test scenes</span></div>
+            <div><strong>979</strong><span>test episodes</span></div>
+            <div><strong>640 × 480</strong><span>reference &amp; target images</span></div>
+          </div>
+          <figcaption>Targets in reconstructed environments anchor the reference images, modification instructions, and reachable navigation episodes.</figcaption>
+        </figure>
+      </div>
+    </section>
 
-    <section class="section section-tinted" id="baseline" aria-labelledby="baseline-title"><div class="container page-container">
-      <div class="section-heading"><div><p class="eyebrow">A compositional navigation baseline</p><h2 id="baseline-title">Interpret. Verify. Navigate.</h2></div><p>Compose an image-language goal, verify candidate instances, and navigate with geometric feedback.</p></div>
-      <figure class="paper-figure"><button class="zoom-image" data-full="static/images/figures/baseline.webp" aria-label="Enlarge the navigation baseline diagram"><img src="static/images/figures/baseline.webp" width="1016" height="464" loading="lazy" alt="Baseline combines CLIP visual and text features with an MLP, geometric verification, similarity matching, segmentation, pose estimation, exploration and FMM planning."></button></figure>
-      <div class="method-explanation"><div><h3>Compose the goal</h3><p>Frozen CLIP encoders and a two-layer MLP integrate reference appearance with modification text. Contrastive learning aligns the query with the intended target.</p></div><div><h3>Verify candidates</h3><p>Local feature matches, geometric verification, and composed-query similarity help distinguish target instances from visually similar distractors.</p></div><div><h3>Close the loop</h3><p>RGB-D localization, local mapping, frontier exploration, and an FMM planner guide the agent toward a valid goal region.</p></div></div>
-      <div class="subsection-heading" id="demo"><h3>Navigation in action</h3><p>A supplied simulation recording shows the observations, goal inputs, and evolving navigation maps.</p></div>
-      <video class="navigation-video" controls playsinline preload="metadata" poster="static/images/navigation-chair.webp" aria-label="Simulation navigation recording"><source src="static/videos/navigation.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/navigation.mp4">Download the navigation recording</a>.</video>
-      <p class="section-footnote">Simulation recording supplied with the project materials; illustrative of the navigation process.</p>
-      <details class="debug-views"><summary>View additional navigation snapshots</summary><div class="snapshot-grid"><figure><button class="zoom-image" data-full="static/images/navigation-chair.webp" aria-label="Enlarge chair navigation snapshot"><img src="static/images/navigation-chair.webp" width="1280" height="643" loading="lazy" alt="Chair navigation visualization including goal inputs, RGB, depth, matches and local maps."></button><figcaption>Chair navigation</figcaption></figure><figure><button class="zoom-image" data-full="static/images/navigation-bed.webp" aria-label="Enlarge bed navigation snapshot"><img src="static/images/navigation-bed.webp" width="1280" height="642" loading="lazy" alt="Bed navigation visualization including reference and instruction, RGB observation and maps."></button><figcaption>Bed navigation</figcaption></figure></div></details>
-    </div></section>
+    <section class="section" id="construction" aria-labelledby="construction-title">
+      <div class="container page-container">
+        <div class="section-heading">
+          <p class="eyebrow">Dataset construction</p>
+          <h2 id="construction-title">Generating reference–instruction pairs</h2>
+          <p>Scene-grounded episode generation, modification analysis, reference synthesis, and multi-stage quality control.</p>
+        </div>
+        <figure class="paper-figure">
+          <button class="zoom-image" data-full="static/images/figures/construction.webp" aria-label="Enlarge the dataset construction pipeline"><img src="static/images/figures/construction.webp" width="2092" height="852" loading="lazy" alt="The AGNBench construction pipeline from the final manuscript: generate reachable scene episodes, analyze candidate attribute edits with an analysis VLM, allocate edit categories, generate reference images, and form modification instructions."></button>
+          <figcaption>The dataset construction pipeline from the manuscript.</figcaption>
+        </figure>
+      </div>
+    </section>
 
-    <section class="section" id="results" aria-labelledby="results-title"><div class="container page-container">
-      <div class="section-heading"><div><p class="eyebrow">Benchmark results</p><h2 id="results-title">Joint reasoning matters.</h2></div><p>Evaluation on 979 episodes in 36 unseen scenes. All values below are reported in the supplied manuscript.</p></div>
-      <div class="result-highlights"><div><strong>55.6<span>%</span></strong><span>baseline success rate</span></div><div><strong>23.9<span>%</span></strong><span>baseline SPL</span></div><div><strong>+19.7<span> pp</span></strong><span>SR vs. best existing method in Table 1</span></div></div>
-      <div class="chart-heading"><h3>Overall performance</h3><div class="metric-switch" role="group" aria-label="Performance metric"><button data-metric="sr" class="active" aria-pressed="true">Success rate</button><button data-metric="spl" aria-pressed="false">SPL</button></div></div>
-      <p class="fine-print" id="metric-description">Success rate (SR): percentage of successful navigation episodes. Higher is better.</p>
-      <div id="performance-chart" class="performance-chart" aria-label="Overall navigation performance"></div>
-      <p class="section-footnote">Image = reference image; text = modification instruction. The original goal-input configurations in Table 1 are shown here. The +19.7 pp comparison excludes the separately adapted methods in Table 2.</p>
-      <details class="results-table"><summary>View all seven modification categories</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Detailed results table"><table><caption>Table 1 of the manuscript. Each cell reports SR / SPL (%).</caption><thead><tr><th scope="col">Method (input)</th><th scope="col">Color</th><th scope="col">Material</th><th scope="col">Pattern</th><th scope="col">Part geometry</th><th scope="col">State</th><th scope="col">Component config.</th><th scope="col">Context relation</th><th scope="col">Overall</th></tr></thead><tbody id="results-table-body"></tbody></table></div></details>
-      <div class="adaptation-section"><h3>Combining goal modalities helps existing methods</h3><p>After adaptation to jointly use the reference and modification text, all three tested methods improve their success rates.</p><div class="adaptation-grid"><div><h4>Mod-IIN</h4><p><span>35.9%</span><b>36.9%</b></p><span class="fine-print">Original image input / adapted joint input</span></div><div><h4>ContextNav</h4><p><span>22.2%</span><b>33.0%</b></p><span class="fine-print">Original text input / adapted joint input</span></div><div><h4>ZSON</h4><p><span>34.9%</span><b>37.4%</b></p><span class="fine-print">Original image input / adapted joint input</span></div></div><p class="section-footnote">Success rates from Table 2. ZSON’s original text-input result is 20.4%. See the manuscript for adaptation details and SPL.</p></div>
-      <p class="results-takeaway">The task remains challenging: even the proposed baseline succeeds in only 55.6% of test episodes. AGNBench makes both target disambiguation and navigation difficulty visible.</p>
-    </div></section>
+    <section class="section section-tinted" id="examples" aria-labelledby="examples-title">
+      <div class="container page-container">
+        <div class="section-heading">
+          <p class="eyebrow">Reference + modification = intended target</p>
+          <h2 id="examples-title">Seven modification categories</h2>
+          <p>Appearance, geometry, state, and contextual changes. Each pair shows what is preserved and what should change.</p>
+        </div>
+        <p class="examples-note">The agent receives the <span class="reference-text">reference image</span> and modification text. The <span class="target-text">target image</span> is shown here for comparison only.</p>
+        <nav class="category-index" aria-label="Jump to a modification category"></nav>
+        <div id="example-categories"></div>
+        <noscript><figure class="paper-figure"><img src="static/images/figures/categories.webp" width="1004" height="1008" alt="All seven modification categories with their reference images, target images and modification instructions."></figure></noscript>
+        <p class="section-footnote">The first pair in each category reproduces the manuscript example and its instruction. The second pair uses an additional supplied image pair with a matching illustrative instruction.</p>
+      </div>
+    </section>
 
-    <section class="section citation-section"><div class="container reading-width"><div class="citation-heading"><h2>Manuscript</h2><a href="static/pdfs/paper.pdf" target="_blank" rel="noopener">Read the anonymous paper</a></div><p>AGNBench: Benchmarking Ambiguous Goal Navigation with Visual References and Relative Language Modifications</p><div class="bibtex-heading"><span class="small-label">Anonymous citation</span><button id="copy-citation">Copy BibTeX</button></div><pre><code id="bibtex-code">@misc{agnbench,
-  title = {AGNBench: Benchmarking Ambiguous Goal Navigation
-           with Visual References and Relative Language Modifications},
-  author = {Anonymous Authors},
-  note = {Anonymous manuscript}
-}</code></pre><p class="fine-print" id="copy-status" role="status" aria-live="polite"></p></div></section>
+    <section class="section" id="baseline" aria-labelledby="baseline-title">
+      <div class="container page-container">
+        <div class="section-heading">
+          <p class="eyebrow">Navigation baseline</p>
+          <h2 id="baseline-title">Compositional goal understanding and navigation</h2>
+          <p>Combine the reference with the requested modification, verify candidates, and navigate with geometric feedback.</p>
+        </div>
+        <figure class="paper-figure">
+          <button class="zoom-image" data-full="static/images/figures/baseline.webp" aria-label="Enlarge the baseline method diagram"><img src="static/images/figures/baseline.webp" width="1016" height="464" loading="lazy" alt="Baseline method from the final manuscript: CLIP reference and text features are composed with an MLP; geometric verification, similarity matching, segmentation, PnP localization, mapping and FMM planning guide navigation."></button>
+          <figcaption>The navigation baseline from the manuscript.</figcaption>
+        </figure>
+        <div class="method-explanation">
+          <div><h3>Compose the goal</h3><p>Frozen CLIP encoders and a two-layer MLP integrate reference appearance with modification text. Contrastive learning aligns the query with the intended target.</p></div>
+          <div><h3>Verify candidates</h3><p>Local feature matches, geometric verification, and composed-query similarity distinguish target instances from visually similar distractors.</p></div>
+          <div><h3>Navigate in a closed loop</h3><p>RGB-D localization, local mapping, frontier exploration, and an FMM planner guide the agent toward a valid goal region.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="demo" aria-labelledby="demo-title">
+      <div class="container page-container">
+        <div class="section-heading">
+          <p class="eyebrow">Navigation demonstration</p>
+          <h2 id="demo-title">Navigation in action</h2>
+          <p>Goal inputs, egocentric observations, candidate evidence, and maps during simulated navigation.</p>
+        </div>
+        <video class="navigation-video" controls playsinline preload="metadata" poster="static/images/navigation-chair.webp" aria-label="Simulation navigation recording"><source src="static/videos/navigation.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/navigation.mp4">Download the navigation recording</a>.</video>
+        <p class="section-footnote">Simulation recording supplied with the project materials.</p>
+        <div class="snapshot-grid">
+          <figure><button class="zoom-image" data-full="static/images/navigation-chair.webp" aria-label="Enlarge the chair navigation snapshot"><img src="static/images/navigation-chair.webp" width="1280" height="643" loading="lazy" alt="Chair navigation snapshot showing the reference and material modification instruction, RGB-D observations, matching evidence, and navigation maps."></button><figcaption>Chair navigation</figcaption></figure>
+          <figure><button class="zoom-image" data-full="static/images/navigation-bed.webp" aria-label="Enlarge the bed navigation snapshot"><img src="static/images/navigation-bed.webp" width="1280" height="642" loading="lazy" alt="Bed navigation snapshot showing goal inputs, RGB-D observations, local evidence and maps."></button><figcaption>Bed navigation</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section results-section" id="results" aria-labelledby="results-title">
+      <div class="container page-container">
+        <div class="section-heading">
+          <p class="eyebrow">Baseline evaluation</p>
+          <h2 id="results-title">Benchmark results</h2>
+          <p>Results reproduced directly from the final manuscript.</p>
+        </div>
+        <figure class="paper-figure result-main">
+          <div class="table-image-scroll" tabindex="0" role="region" aria-label="Overall benchmark results from the paper; scroll horizontally on small screens">
+            <button class="zoom-image" data-full="static/images/figures/results-overall.webp" aria-label="Enlarge the original overall benchmark results table"><img src="static/images/figures/results-overall.webp" width="3108" height="1290" loading="lazy" alt="Original manuscript Table 1: performance comparison across seven modification categories and overall, grouped by goal-specification paradigm. Our baseline achieves 55.6 percent SR and 23.9 percent SPL."></button>
+          </div>
+        </figure>
+        <div class="result-secondary-grid">
+          <figure class="paper-figure"><button class="zoom-image" data-full="static/images/figures/results-adaptation.webp" aria-label="Enlarge the original goal modality adaptation results"><img src="static/images/figures/results-adaptation.webp" width="1530" height="786" loading="lazy" alt="Original manuscript Table 2: performance comparison of original and adapted Mod-IIN, ContextNav and ZSON."></button></figure>
+          <figure class="paper-figure"><button class="zoom-image" data-full="static/images/figures/results-difficulty.webp" aria-label="Enlarge the original task difficulty results"><img src="static/images/figures/results-difficulty.webp" width="1530" height="984" loading="lazy" alt="Original manuscript Table 3: navigation performance across low and high recognition and navigation difficulty levels."></button></figure>
+        </div>
+        <p class="section-footnote">Click an image to enlarge it. The wide table can be scrolled horizontally on small screens.</p>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer"><div class="container page-container"><p class="footer-brand">AGNav <span>/</span> AGNBench</p><p>Anonymous academic project page.</p><p class="template-credit">Adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a> and <a href="https://nerfies.github.io/" target="_blank" rel="noopener">Nerfies</a>. Website template: <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Research materials retain their respective rights.</p></div></footer>
-  <dialog id="image-dialog" aria-label="Enlarged research image"><button class="dialog-close" aria-label="Close enlarged image">Close ×</button><img id="dialog-image" alt=""><p id="dialog-caption"></p></dialog>
+
+  <footer class="site-footer">
+    <div class="container page-container">
+      <p class="footer-brand">AGNav <span>/</span> AGNBench</p>
+      <p>Anonymous academic project page.</p>
+      <p class="template-credit">Adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a> and <a href="https://nerfies.github.io/" target="_blank" rel="noopener">Nerfies</a>. Website template: <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Research materials retain their respective rights.</p>
+    </div>
+  </footer>
+  <dialog id="image-dialog" aria-label="Enlarged research image">
+    <div class="dialog-toolbar"><a id="dialog-original" target="_blank" rel="noopener">Open full-resolution image</a><button class="dialog-close" aria-label="Close enlarged image">Close ×</button></div>
+    <img id="dialog-image" alt="">
+    <p id="dialog-caption"></p>
+  </dialog>
 </body>
 </html>
