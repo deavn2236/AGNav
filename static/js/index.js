@@ -2,6 +2,10 @@
 
 const $ = (selector) => document.querySelector(selector);
 
+document.querySelectorAll('.scale-symbol[data-icon]').forEach(item => {
+  item.innerHTML = agnavIcon(item.dataset.icon);
+});
+
 function imageButton(path, alt, width, height, label) {
   const button = document.createElement('button');
   button.type = 'button';
@@ -87,6 +91,12 @@ AGNAV_CATEGORIES.forEach((category) => {
     const text = document.createElement('p');
     text.textContent = `“${example.text}”`;
     instruction.append(label, text);
+    if (example.generated) {
+      const note = document.createElement('span');
+      note.className = 'example-source';
+      note.textContent = 'Supplementary material edit · AI-generated target';
+      instruction.append(note);
+    }
     article.append(labels, pair, instruction);
     grid.append(article);
   });
