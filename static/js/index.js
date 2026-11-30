@@ -2,10 +2,6 @@
 
 const $ = (selector) => document.querySelector(selector);
 
-document.querySelectorAll('.scale-symbol[data-icon]').forEach(item => {
-  item.innerHTML = agnavIcon(item.dataset.icon);
-});
-
 function imageButton(path, alt, width, height, label) {
   const button = document.createElement('button');
   button.type = 'button';
@@ -23,15 +19,12 @@ function imageButton(path, alt, width, height, label) {
 }
 
 // All environments are displayed together, as the source of the dataset.
-for (let index = 1; index <= 8; index++) {
-  const path = `static/images/scenes/${String(index).padStart(2, '0')}.webp`;
-  $('.environment-mosaic').append(imageButton(
-    path,
-    `Top-down reconstruction of HM3D simulation environment ${index}.`,
-    400, 350,
-    `Enlarge simulation environment ${index}`
-  ));
-}
+document.querySelectorAll('[data-scenes]').forEach(group => {
+  group.dataset.scenes.split(',').forEach(index => {
+    const path = `static/images/scenes/${String(index).padStart(2, '0')}.webp`;
+    group.append(imageButton(path, `Top-down reconstruction of HM3D simulation environment ${index}.`, 400, 350, `Enlarge simulation environment ${index}`));
+  });
+});
 
 // Every category and every reference–target pair is visible simultaneously.
 const examplePath = (number) => `static/images/examples/${String(number).padStart(2, '0')}.webp`;
@@ -94,7 +87,7 @@ AGNAV_CATEGORIES.forEach((category) => {
     if (example.generated) {
       const note = document.createElement('span');
       note.className = 'example-source';
-      note.textContent = 'Supplementary material edit · AI-generated target';
+      note.textContent = `Supplementary ${category.id === 'geometry' ? 'geometry' : category.id} edit · AI-generated target`;
       instruction.append(note);
     }
     article.append(labels, pair, instruction);

@@ -10,13 +10,13 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/index.css?v=5">
+  <link rel="stylesheet" href="static/css/index.css?v=6">
   <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="static/images/motivation/poster.webp" as="image">
-  <script defer src="static/js/data.js?v=5"></script>
-  <script defer src="static/js/icons.js?v=5"></script>
-  <script defer src="static/js/index.js?v=5"></script>
-  <script defer src="static/js/motivation.js?v=5"></script>
+  <link rel="preload" href="static/images/motivation/poster.webp?v=6" as="image">
+  <script defer src="static/js/data.js?v=6"></script>
+  <script defer src="static/js/icons.js?v=6"></script>
+  <script defer src="static/js/index.js?v=6"></script>
+  <script defer src="static/js/motivation.js?v=6"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,9 +31,9 @@
         </div>
         <nav class="section-nav" aria-label="Page sections"><a href="#abstract">Abstract</a><a href="#benchmark">Dataset</a><a href="#construction">Construction</a><a href="#baseline">Baseline</a><a href="#demo">Navigation</a><a href="#results">Results</a></nav>
         <figure class="motivation-figure motivation-film" id="motivation">
-          <video id="motivation-video" autoplay muted loop playsinline preload="auto" poster="static/images/motivation/poster.webp" width="1600" height="900" aria-label="Illustrative video showing the child’s reference and modification, followed by the robot searching for the intended jacket.">
-            <source src="static/videos/motivation-mobile.mp4" media="(max-width: 700px)" type="video/mp4">
-            <source src="static/videos/motivation.mp4" type="video/mp4">
+          <video id="motivation-video" autoplay muted loop playsinline preload="auto" poster="static/images/motivation/poster.webp?v=6" width="1600" height="900" aria-label="Illustrative video showing the child’s reference and modification, followed by the robot searching for the intended jacket.">
+            <source src="static/videos/motivation-mobile.mp4?v=6" media="(max-width: 700px)" type="video/mp4">
+            <source src="static/videos/motivation.mp4?v=6" type="video/mp4">
             Your browser does not support embedded video.
           </video>
           <figcaption><strong>Ambiguous Goal Navigation.</strong> An illustrative interaction and search sequence: a visual reference and a relative modification jointly specify the intended target.</figcaption>
@@ -53,26 +53,22 @@
         <div class="section-heading">
           <h2 id="benchmark-title">Dataset Overview</h2>
         </div>
-        <figure class="benchmark-figure scale-overview" aria-label="AGNBench dataset scale: 181 scenes, 4,227 physical targets, 4,744 goal variants and 6,876,628 navigation episodes">
-          <div class="scale-composition">
-            <div class="scale-scenes">
-              <h3>HM3D Environments</h3>
-              <div class="environment-mosaic" aria-label="Eight example reconstructed indoor environments"></div>
-              <div class="scene-count"><strong>181</strong><span>indoor scenes</span></div>
-              <div class="scene-split" role="img" aria-label="145 training scenes and 36 test scenes"><span class="train-scenes"></span><span class="test-scenes"></span></div>
-              <div class="scene-split-labels"><span><i></i>145 training</span><span><i></i>36 test</span></div>
-            </div>
-            <div class="scale-dataset">
+        <figure class="benchmark-figure dataset-overview" aria-label="AGNBench: 181 HM3D scenes, 4,227 physical targets, 4,744 goal variants and 6,876,628 navigation episodes">
+          <div class="dataset-plate">
+            <div class="scene-hero" data-scenes="1"></div>
+            <div class="dataset-scale">
               <h3>AGNBench</h3>
-              <div class="episode-scale"><span class="scale-label">Navigation episodes</span><strong>6.88<span>M</span></strong><p>6,876,628 episodes across diverse initial poses</p></div>
-              <div class="instance-scale">
-                <div><span class="scale-symbol" data-icon="target"></span><strong>4,227</strong><span>physical targets</span></div>
-                <div><span class="scale-symbol" data-icon="image"></span><strong>4,744</strong><span>goal variants</span></div>
-              </div>
-              <div class="scale-protocol"><div><strong>7</strong><span>modification categories</span></div><div><strong>6</strong><span>object categories</span></div><div><strong>979</strong><span>evaluation episodes</span></div></div>
+              <dl>
+                <div><dt>181</dt><dd>HM3D scenes</dd></div>
+                <div><dt>4,227</dt><dd>physical targets</dd></div>
+                <div><dt>4,744</dt><dd>goal variants</dd></div>
+                <div><dt>6.88M</dt><dd>navigation episodes</dd></div>
+              </dl>
             </div>
+            <div class="scene-hero" data-scenes="5"></div>
+            <div class="scene-strip" data-scenes="2,3,4,6,7,8" aria-label="Additional reconstructed indoor environments"></div>
           </div>
-          <figcaption>AGNBench associates reference images and modification instructions with scene-grounded target instances. Evaluation uses 979 fixed episodes in 36 unseen scenes.</figcaption>
+          <figcaption>Example HM3D scene reconstructions and the scale of AGNBench. The dataset spans 145 training and 36 test scenes, with six object categories and seven modification categories. Evaluation uses 979 fixed episodes in unseen scenes.</figcaption>
         </figure>
       </div>
     </section>
@@ -98,7 +94,7 @@
         <nav class="category-index" aria-label="Jump to a modification category"></nav>
         <div id="example-categories"></div>
         <noscript><figure class="paper-figure"><img src="static/images/figures/categories.webp" width="1004" height="1008" alt="All seven modification categories with their reference images, target images and modification instructions."></figure></noscript>
-        <p class="section-footnote">The first pair in each category uses the unannotated source images and the manuscript’s instruction. Additional examples illustrate the corresponding modification. The three supplementary material edits were generated for this page and are not benchmark samples.</p>
+        <p class="section-footnote">The first pair in each category uses the unannotated source images and the manuscript’s instruction. Additional examples illustrate the corresponding modification. Supplementary generated targets are identified below their instructions and are not benchmark samples.</p>
       </div>
     </section>
 

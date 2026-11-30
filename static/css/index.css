@@ -214,50 +214,34 @@ dialog p { font-size: .875rem; color: var(--muted); margin: 12px 0 0; }
 .motivation-film video { display:block;width:100%;height:auto;aspect-ratio:16/9;background:#fff; }
 .motivation-film figcaption { font-size:.95rem; }
 
-/* Dataset scale: original scene imagery, paired instance counts and scene split. */
-.line-icon { display:inline-block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round; }
-.scale-composition { display:grid;grid-template-columns:1.05fr 1fr;gap:64px;padding:30px 0 35px;border-top:1px solid var(--line);border-bottom:1px solid var(--line); }
-.scale-composition h3 { font-size:1.2rem;font-weight:600;margin:0 0 24px; }
-.scale-scenes .environment-mosaic { gap:12px 8px; }
-.scale-scenes .environment-mosaic img { aspect-ratio:1; }
-.scene-count { display:flex;align-items:baseline;gap:13px;margin:25px 0 12px; }
-.scene-count strong { font-size:3rem;font-weight:650;letter-spacing:-.035em;line-height:1.1;color:#2e4b65; }
-.scene-count>span { font-size:1rem;color:#627689; }
-.scene-split { display:flex;gap:3px;height:11px;overflow:hidden; }
-.train-scenes { width:80.1105%;background:#6488a9; }.test-scenes { flex:1;background:#bdd1df; }
-.scene-split-labels { display:flex;justify-content:space-between;margin-top:10px;font-size:.875rem;color:#617688; }
-.scene-split-labels span { display:flex;align-items:center;gap:7px; }
-.scene-split-labels i { width:8px;height:8px;background:#6488a9; }.scene-split-labels span:last-child i { background:#bdd1df; }
-.scale-dataset { padding-left:40px;border-left:1px solid var(--line); }
-.scale-dataset h3 { margin-bottom:16px; }
-.scale-label { display:block;font-size:1rem;color:#617688; }
-.episode-scale>strong { display:block;font-size:5.2rem;color:#2e4b65;font-weight:650;line-height:1.15;letter-spacing:-.055em; }
-.episode-scale>strong>span { font-size:3rem;margin-left:4px;font-weight:500; }
-.episode-scale p { margin:5px 0 0;font-size:.8125rem;line-height:1.6;color:#7a8b9b; }
-.instance-scale { display:grid;grid-template-columns:1fr 1fr;gap:25px;border-top:1px solid var(--line);padding-top:22px;margin-top:25px; }
-.instance-scale>div { position:relative;padding-left:37px; }
-.scale-symbol { position:absolute;left:0;top:7px;color:#7b9ab5; }
-.scale-symbol .line-icon { width:25px;height:25px; }
-.instance-scale strong { display:block;font-size:1.85rem;line-height:1.3;letter-spacing:-.025em;font-weight:600;color:#344e65; }
-.instance-scale>div>span:last-child { display:block;font-size:.875rem;color:#617688; }
-.scale-protocol { display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;padding-top:20px;margin-top:23px;border-top:1px solid var(--line); }
-.scale-protocol strong { display:block;color:#496176;font-size:1.35rem;line-height:1.5;font-weight:600; }
-.scale-protocol span { display:block;color:#758696;font-size:.8125rem;line-height:1.6; }
+/* Image-led dataset plate, following the composition of research project figures. */
+.dataset-plate { display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);gap:22px 28px;align-items:center; }
+.scene-hero img { width:100%;aspect-ratio:1;object-fit:contain;max-height:340px; }
+.dataset-scale { text-align:center;color:#333; }
+.dataset-scale h3 { font-size:1.2rem;font-weight:650;margin-bottom:20px; }
+.dataset-scale dl>div+div { margin-top:16px; }
+.dataset-scale dt { font-size:1.9rem;line-height:1.2;font-weight:550;color:#282828;letter-spacing:-.015em;font-variant-numeric:tabular-nums; }
+.dataset-scale dd { font-size:.875rem;line-height:1.5;margin-top:3px;color:#555; }
+.scene-strip { grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px; }
+.scene-strip img { width:100%;aspect-ratio:1.12;object-fit:contain; }
+.dataset-overview>figcaption { margin:25px auto 0;font-size:.95rem;line-height:1.8; }
 .example-source { display:block;font-size:.75rem;color:#7d8a97;margin-top:9px;line-height:1.55; }
+.line-icon { display:inline-block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round; }
 @media(max-width:900px) {
-  .scale-composition { gap:30px; }.scale-dataset { padding-left:27px; }
-  .instance-scale { gap:14px; }.instance-scale>div { padding-left:30px; }.instance-scale strong { font-size:1.6rem; }
-  .scale-protocol { gap:10px; }.scale-protocol span { font-size:.75rem; }
+  .dataset-plate { grid-template-columns:minmax(0,1fr) 165px minmax(0,1fr);gap:20px; }
+  .dataset-scale dt { font-size:1.7rem; }.dataset-scale dl>div+div { margin-top:12px; }
+  .scene-strip { gap:12px; }
 }
 @media(max-width:700px) {
   .motivation-film video { aspect-ratio:9/16; }
-  .scale-composition { grid-template-columns:1fr;gap:35px;padding-top:24px; }
-  .scale-dataset { border-left:0;border-top:1px solid var(--line);padding:28px 0 0; }
-  .scale-scenes .environment-mosaic { grid-template-columns:repeat(4,1fr); }
-  .scale-composition h3 { font-size:1.1rem; }.episode-scale>strong { font-size:4.3rem; }
-  .scene-count { margin-top:18px; }.scene-count strong { font-size:2.6rem; }
-  .instance-scale>div { padding-left:37px; }.instance-scale strong { font-size:1.85rem; }
-  .scale-protocol span { font-size:.8125rem; }
+  .dataset-plate { grid-template-columns:1fr 1fr;gap:22px 14px; }
+  .scene-hero:first-child { grid-area:1/1; }.scene-hero:nth-child(3) { grid-area:1/2; }
+  .dataset-scale { grid-column:1/-1;grid-row:2; }
+  .dataset-scale h3 { margin-bottom:16px;font-size:1.1rem; }
+  .dataset-scale dl { display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px; }
+  .dataset-scale dl>div+div { margin-top:0; }.dataset-scale dt { font-size:1.6rem; }.dataset-scale dd { font-size:.8125rem; }
+  .scene-strip { grid-template-columns:repeat(3,minmax(0,1fr));gap:14px; }
   .category-heading .line-icon { width:25px;height:25px; }.category-group { margin-left:35px;margin-top:7px; }
   .example-instruction { min-height:0; }.example-instruction p { font-size:.95rem; }
 }
+@media(max-width:480px) { .dataset-scale dl { grid-template-columns:1fr 1fr; } }

@@ -22,7 +22,7 @@ The following original PPT media supply the first reference/target pair in each 
 | Component configuration | image60 | image61 |
 | Context relation | image64 | image65 |
 
-Other supplied images are from the owner's image-pair document or PPT. The additional blue/green jacket color pair uses PPT images23 and27. Supplementary instructions describe the displayed pairs; they are not recovered dataset annotations.
+Other supplied images are from the owner's image-pair document or PPT. Supplementary instructions describe the displayed pairs; they are not recovered dataset annotations.
 
 ## New supplementary material targets
 
@@ -49,3 +49,32 @@ Change ONLY the armchair upholstery from shiny brown leather to coarse matte bro
 Change ONLY the wooden slatted chair material into brushed bronze metal with exactly the same medium warm brown hue as the original wood. Keep every slat and the chair silhouette and all dimensions, gaps, geometry, arms, legs, perspective, position and camera view exactly unchanged. Make material visually clear through metallic specular edge reflections, subtle brushed metal texture and smooth metallic surfaces; remove wood grain. Preserve the entire room, barrel, wall and floor unchanged. Controlled material-only academic edit, no color change, no framing, no bounding boxes, no text, no added objects. Output a single full original scene at the same 4:3 aspect ratio.
 
 The prompts state intended invariants. Generated images are illustrative edits and may contain incidental pixel-level changes, so they are not used to establish benchmark purity or performance.
+
+## Additional color and geometry examples
+
+The Color category no longer contains the jacket pair. Each category now contains four examples. The two new Color targets and one new Part Geometry target below were generated using the built-in image-generation tool in edit mode. They are labeled as supplementary generated examples on the page, and are not benchmark samples.
+
+### color-blue-chair
+
+Source: the supplied PPT media `image69.png`. Saved target: `static/images/examples/color-blue-chair.webp`.
+
+Use case: precise-object-edit. Asset type: supplementary academic example. Input: supplied original scene photograph, edit target. Change only the gray upholstery of the armchair to a deep muted blue. Preserve the exact woven upholstery texture, tiny original fabric pattern, all seams, folds, silhouette, shape, cushion dimensions and material. Keep the white monogram pillow, blue throw, background, lighting, shadows, camera and original reconstruction texture unchanged. This is a COLOR-only example, not a material edit. No new objects, no labels, no outlines or bounding boxes. Same 4:3 framing, full scene.
+
+### color-navy-bedding
+
+Source: the supplied PPT media `image30.png`. Saved target: `static/images/examples/color-navy-bedding.webp`.
+
+Use case: precise-object-edit. Asset type: supplementary academic example. Input: supplied original scene photograph, edit target. Change only the charcoal-gray duvet and the two charcoal-gray pillowcases to dark navy blue. Preserve the identical woven linen texture, exact duvet folds, pillow geometry, bed structure, all shapes and materials. Keep the wooden bed frame, headboard, wall art, lamp, room, camera, lighting and shadows unchanged. The duvet must remain plain woven fabric, no quilting, no new pattern. This is a COLOR-only academic example. Retain the original camera viewpoint and scene reconstruction appearance, no text, no bounding boxes or frames. Same 4:3 framing.
+
+### geometry-square-arms
+
+Source: the supplied PPT media `image82.png`. Saved target: `static/images/examples/geometry-square-arms.webp`.
+
+Use case: precise-object-edit. Asset type: supplementary academic example. Input: supplied original scene photograph, edit target. Change ONLY the geometry of the brown sofa armrests: replace their rounded rolled cross-section with clearly squared box-shaped armrests. Keep the sofa color the exact same brown and retain the identical upholstery material and texture. Preserve the sofa location, seat cushions, back cushions, both decorative pillows, sofa overall scale, and leg positions. Preserve the entire room, tables, other chair, wall pictures, floor, viewpoint, lighting and shadows. A controlled PART-GEOMETRY edit with no color or material change. No labels, outlines, bounding boxes or extra objects. Same full scene 4:3 framing.
+
+
+## Overview layout references
+
+The dataset overview uses original HM3D scene reconstructions surrounding a compact, uniformly typeset scale annotation. Its image-led composition was informed by the dataset figures on [DROID](https://droid-dataset.github.io/) and [Open X-Embodiment](https://robotics-transformer-x.github.io/). No imagery, logos, research claims, or author identities from those pages are reused.
+
+The motivation video now uses 90-pixel cross marks and a 96-pixel check mark, approximately three times their previous widths. The repeated reference/instruction subtitle is omitted in both video layouts.
