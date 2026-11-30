@@ -39,6 +39,8 @@ AGNAV_CATEGORIES.forEach((category) => {
 
   const section = document.createElement('section');
   section.className = 'example-category';
+  const style=AGNAV_STATISTICS.modifications.find(item=>item.id===category.id);
+  section.style.setProperty('--category-color',style.color);
   section.id = `category-${category.id}`;
   section.setAttribute('aria-labelledby', `title-${category.id}`);
 
@@ -47,9 +49,10 @@ AGNAV_CATEGORIES.forEach((category) => {
   const title = document.createElement('h3');
   title.id = `title-${category.id}`;
   title.textContent = category.name;
+  title.insertAdjacentHTML('afterbegin',agnavIcon(category.id));
   const group = document.createElement('span');
   group.className = 'category-group';
-  group.textContent = category.group;
+  group.textContent = `${category.group} · ${category.examples.length} examples`;
   heading.append(title, group);
   const grid = document.createElement('div');
   grid.className = 'example-grid';
@@ -70,8 +73,8 @@ AGNAV_CATEGORIES.forEach((category) => {
 
     const pair = document.createElement('div');
     pair.className = 'example-pair';
-    const referencePath = example.paper ? `static/images/examples/paper-${category.id}-reference.webp` : examplePath(example.ref);
-    const targetPath = example.paper ? `static/images/examples/paper-${category.id}-target.webp` : examplePath(example.target);
+    const referencePath = example.refPath || (example.paper ? `static/images/examples/paper-${category.id}-reference.webp` : examplePath(example.ref));
+    const targetPath = example.targetPath || (example.paper ? `static/images/examples/paper-${category.id}-target.webp` : examplePath(example.target));
     pair.append(
       imageButton(referencePath, example.altRef, 640, 480, `Enlarge ${category.name.toLowerCase()} reference image ${index + 1}`),
       imageButton(targetPath, example.altTarget, 640, 480, `Enlarge ${category.name.toLowerCase()} target image ${index + 1}`)

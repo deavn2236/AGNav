@@ -10,11 +10,14 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/index.css?v=3">
+  <link rel="stylesheet" href="static/css/index.css?v=4">
   <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="static/images/figures/motivation-wide.webp" as="image">
-  <script defer src="static/js/data.js?v=3"></script>
-  <script defer src="static/js/index.js?v=3"></script>
+  <link rel="preload" href="static/images/motivation/child.png" as="image">
+  <script defer src="static/js/data.js?v=4"></script>
+  <script defer src="static/js/icons.js?v=4"></script>
+  <script defer src="static/js/index.js?v=4"></script>
+  <script defer src="static/js/charts.js?v=4"></script>
+  <script defer src="static/js/motivation.js?v=4"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -25,19 +28,55 @@
         <p class="authors">Anonymous Authors</p>
         <div class="publication-links">
           <a class="button is-dark" href="static/pdfs/paper.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Zm8 0v5h4M9 12h6m-6 4h6"/></svg>Paper</a>
-          <a class="button is-dark" href="#examples">Examples</a>
-          <a class="button is-dark" href="#demo">Video</a>
+          <a class="button is-dark" href="https://github.com/deavn2236/AGNav" target="_blank" rel="noopener" title="Project repository"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg>Code</a>
         </div>
-        <nav class="section-nav" aria-label="Page sections"><a href="#abstract">Abstract</a><a href="#benchmark">Dataset</a><a href="#construction">Construction</a><a href="#baseline">Baseline</a><a href="#results">Results</a></nav>
-        <figure class="motivation-figure" id="motivation">
-          <button class="zoom-image motivation-wide" data-full="static/images/figures/motivation-wide.webp" aria-label="Enlarge the motivation diagram">
-            <img src="static/images/figures/motivation-wide.webp" width="1671" height="985" fetchpriority="high" alt="A user supplies a blue patterned jacket reference and asks for a dark green jacket hanging near the bedroom closet. ObjectNav lacks instance specificity, while image-only navigation can match the outdated reference. The correct target must satisfy both the visual reference and relative language modification.">
-          </button>
-          <div class="motivation-mobile">
-            <button class="zoom-image" data-full="static/images/figures/motivation-wide.webp" aria-label="Enlarge the motivation inputs and task comparison"><img src="static/images/figures/motivation-inputs.webp" width="734" height="985" alt="The visual reference and request for a dark green jacket near the bedroom closet, compared with object-only and image-only goals."></button>
-            <button class="zoom-image" data-full="static/images/figures/motivation-wide.webp" aria-label="Enlarge the motivation scene and target disambiguation"><img src="static/images/figures/motivation-scene.webp" width="938" height="985" alt="The navigation scene with the intended green jacket and visually similar distractors. The correct goal combines the reference image and modification text."></button>
+        <nav class="section-nav" aria-label="Page sections"><a href="#abstract">Abstract</a><a href="#benchmark">Dataset</a><a href="#construction">Construction</a><a href="#baseline">Baseline</a><a href="#demo">Navigation</a><a href="#results">Results</a></nav>
+        <figure class="motivation-figure story" id="motivation" data-phase="0">
+          <div class="story-layout">
+            <div class="story-interaction">
+              <div class="story-request"><span class="story-label">The user’s request</span><p>“Find this jacket<span class="story-modification">, but make it dark green, and it should be hanging near the bedroom closet</span>.”</p></div>
+              <div class="character-scene">
+                <img class="story-child" src="static/images/motivation/child.png" width="444" height="468" alt="A child showing a jacket reference to the robot.">
+                <div class="reference-card"><span>Reference</span><svg viewBox="0 0 100 100" aria-label="A blue jacket with distinctive patterns"><use href="#story-jacket" class="jacket-blue"/></svg></div>
+                <img class="story-listener" src="static/images/motivation/robot.png" width="137" height="205" alt="The robot receiving the goal.">
+                <span class="message-signal" aria-hidden="true"></span>
+              </div>
+              <div class="story-understanding"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span id="story-reply">I have the visual reference.</span></div>
+            </div>
+            <div class="story-search">
+              <div class="search-heading"><span>Robot’s search</span><span id="story-status">Waiting for the goal</span></div>
+              <svg id="story-map" viewBox="0 0 700 580" role="img" aria-label="Animated illustration of a robot searching an indoor scene and checking visually similar jackets.">
+                <defs>
+                  <g id="story-jacket">
+                    <path class="jacket-body" d="M29 15 12 25 4 61 20 66 27 42 25 87H75L73 42 80 66 96 61 88 25 71 15 61 10H39Z"/>
+                    <path d="m39 10 11 15 11-15M50 25v62" fill="none" stroke="#f6f3e8" stroke-width="3"/>
+                    <path d="m29 15-8 28-9-3 7-15Zm42 0 8 28 9-3-7-15Z" fill="#f7f5eb"/>
+                    <path d="m65 31 2.5 6 6.5.5-5 4 1.5 6-5.5-3-5.5 3 1.5-6-5-4 6.5-.5Z" fill="#f5e3b8"/>
+                    <path d="m34 52 3 7 7 .5-5.5 4.5 1.5 7-6-3.5-6 3.5 1.5-7-5.5-4.5 7-.5Z" fill="#f6f3e8"/>
+                    <path d="M8 45h13M6 54h14M80 45h13M81 54h13" stroke="#f6f3e8" stroke-width="3"/>
+                    <path d="M27 79h46" stroke="#d7ddd6" stroke-width="2"/>
+                  </g>
+                  <filter id="story-shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity=".2"/></filter>
+                </defs>
+                <g transform="translate(22 22)">
+                  <image href="static/images/motivation/floor-lower.png" x="0" y="0" width="656" height="263" preserveAspectRatio="none" transform="translate(0 263) scale(1 -1)"/>
+                  <image href="static/images/motivation/floor-upper.png" x="0" y="0" width="656" height="263" preserveAspectRatio="none" transform="translate(0 526) scale(1 -1)"/>
+                </g>
+                <g class="map-target target-goal" transform="translate(72 75)"><rect x="-8" y="-8" width="96" height="96" rx="14"/><use href="#story-jacket" class="jacket-green" transform="scale(.8)"/><circle class="goal-ring" cx="40" cy="40" r="59"/></g>
+                <g class="map-target target-red" transform="translate(237 85)"><rect x="-8" y="-8" width="96" height="96" rx="14"/><use href="#story-jacket" class="jacket-red" transform="scale(.8)"/></g>
+                <g class="map-target target-reference" transform="translate(536 349)"><rect x="-8" y="-8" width="96" height="96" rx="14"/><use href="#story-jacket" class="jacket-blue" transform="scale(.8)"/></g>
+                <g class="map-target target-distractor" transform="translate(542 51)"><rect x="-8" y="-8" width="80" height="80" rx="12"/><path d="M23 7 6 19 0 49l13 4 7-20v37h32V33l7 20 13-4-6-30L49 7l-13 9Z" fill="#b94b4f" stroke="#f3e9e5" stroke-width="2"/></g>
+                <path id="story-route" d="M379 298" fill="none" stroke="#90bfd7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <g id="moving-robot" transform="translate(379 298)" filter="url(#story-shadow)"><ellipse cx="0" cy="25" rx="26" ry="10" fill="#20364f" opacity=".2"/><image href="static/images/motivation/robot.png" x="-27" y="-45" width="54" height="81"/></g>
+                <g id="verification-bubble" transform="translate(385 415)"><rect x="0" y="0" width="267" height="72" rx="8" fill="#fff" stroke="#dbe4e9"/><text x="15" y="28" id="verification-title">Similar appearance</text><text x="15" y="52" id="verification-detail">But the color is unchanged.</text></g>
+                <g id="found-bubble" transform="translate(168 50)"><rect width="179" height="43" rx="8" fill="#e5f2e9" stroke="#6b9b81"/><path d="m14 22 6 6 11-13" fill="none" stroke="#33704a" stroke-width="3"/><text x="43" y="28">Target found</text></g>
+              </svg>
+            </div>
           </div>
-          <figcaption><strong>Ambiguous Goal Navigation.</strong> The intended target is specified by an approximate visual reference and a relative language modification. The agent must distinguish it from similar instances in an unseen environment.</figcaption>
+          <div class="story-controls"><button id="story-play" type="button">Pause animation</button><button id="story-replay" type="button">Replay</button><input id="story-progress" type="range" min="0" max="26" step="0.05" value="0" aria-label="Animation progress"><span id="story-time">0:00 / 0:26</span></div>
+          <div class="story-stages" aria-label="Animation stages"><span>Reference</span><span>Modification</span><span>Search</span><span>Verification</span><span>Navigation</span><span>Target</span></div>
+          <figcaption><strong>Ambiguous Goal Navigation.</strong> An illustrative animation of reference-based interaction, target disambiguation, and navigation.</figcaption>
+          <noscript><img src="static/images/figures/motivation-wide.webp" width="1671" height="985" alt="Static motivation diagram for ambiguous goal navigation."></noscript>
         </figure>
       </div>
     </section>
@@ -54,35 +93,14 @@
         <div class="section-heading">
           <h2 id="benchmark-title">Dataset Overview</h2>
         </div>
-        <figure class="benchmark-figure" aria-label="Multiple HM3D simulation environments generate AGNBench image-language goals and navigation episodes">
-          <div class="benchmark-flow">
-            <div class="environment-source">
-              <div class="figure-heading"><h3>HM3D Environments</h3><span>181 scenes</span></div>
-              <div class="environment-mosaic" aria-label="Eight example reconstructed indoor environments"></div>
-              <div class="source-categories"><span>Chair</span><span>Sofa</span><span>Plant</span><span>Bed</span><span>Toilet</span><span>TV</span></div>
-              <p class="figure-note">Reconstructed indoor scenes with instance-level semantic annotations.</p>
-            </div>
-            <div class="generation-connector" aria-hidden="true">
-              <svg viewBox="0 0 90 40"><path d="M4 20h72m-12-12 13 12-13 12"/></svg>
-              <span>Scene-grounded<br>generation</span>
-            </div>
-            <div class="dataset-output">
-              <div class="figure-heading"><h3>AGNBench</h3></div>
-              <div class="primary-stat"><strong>6.88<span>M</span></strong><span>navigation episodes</span></div>
-              <dl class="dataset-statistics">
-                <div><dt>4,227</dt><dd>physical targets</dd></div>
-                <div><dt>4,744</dt><dd>goal variants</dd></div>
-                <div><dt>7</dt><dd>modification categories</dd></div>
-                <div><dt>6</dt><dd>object categories</dd></div>
-              </dl>
-            </div>
+        <figure class="benchmark-figure" aria-label="AGNBench scenes, scale, and episode distributions">
+          <div class="dataset-summary"><div data-icon="scene"><strong>181</strong><span>HM3D scenes</span></div><div data-icon="target"><strong>4,227</strong><span>physical targets</span></div><div data-icon="image"><strong>4,744</strong><span>goal variants</span></div><div data-icon="route"><strong>6.88M</strong><span>navigation episodes</span></div></div>
+          <div class="overview-visuals">
+            <div class="overview-scenes"><h3>Simulation Environments</h3><div class="environment-mosaic" aria-label="Eight example reconstructed indoor environments"></div><p>145 training scenes · 36 test scenes</p></div>
+            <div class="overview-chart"><h3>Episodes by Object Category</h3><div id="object-distribution"></div></div>
           </div>
-          <div class="benchmark-protocol">
-            <div><strong>145 / 36</strong><span>train / test scenes</span></div>
-            <div><strong>979</strong><span>test episodes</span></div>
-            <div><strong>640 × 480</strong><span>reference &amp; target images</span></div>
-          </div>
-          <figcaption>AGNBench is constructed from HM3D scenes. Each goal variant consists of a reference image and modification instruction, associated with navigation episodes from different initial poses.</figcaption>
+          <div class="modification-distribution"><h3>Episodes by Modification Category</h3><div id="modification-chart"></div><div id="distribution-legend"></div></div>
+          <figcaption>Episode distributions reported in the manuscript (6,876,628 episodes in total). The fixed evaluation set contains 979 episodes in 36 unseen scenes.</figcaption>
         </figure>
       </div>
     </section>
@@ -104,11 +122,11 @@
         <div class="section-heading">
           <h2 id="examples-title">Dataset Examples</h2>
         </div>
-        <p class="examples-note">The agent receives the <span class="reference-text">reference image</span> and modification text. The <span class="target-text">target image</span> is shown here for comparison only.</p>
+        <p class="examples-note">Each example pairs a visual reference with an instruction describing the intended target.</p>
         <nav class="category-index" aria-label="Jump to a modification category"></nav>
         <div id="example-categories"></div>
         <noscript><figure class="paper-figure"><img src="static/images/figures/categories.webp" width="1004" height="1008" alt="All seven modification categories with their reference images, target images and modification instructions."></figure></noscript>
-        <p class="section-footnote">The first pair in each category reproduces the manuscript example and its instruction. The second pair uses an additional supplied image pair with a matching illustrative instruction.</p>
+        <p class="section-footnote">The first pair in each category reproduces the manuscript example and its instruction. Additional supplied image pairs are accompanied by matching illustrative instructions.</p>
       </div>
     </section>
 
