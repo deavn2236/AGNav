@@ -26,11 +26,11 @@ In repository **Settings → Pages**, choose **Deploy from a branch**, select **
 - `static/js/index.js`: the expanded example gallery, environment mosaic, and accessible image viewer.
 - `static/pdfs/paper.pdf`: the supplied final manuscript, with review annotations and identity-bearing metadata removed; manuscript content preserved.
 
-The page presents motivation, abstract, an environment-to-dataset overview, dataset construction, all seven example categories, the baseline method, navigation demonstrations, and original manuscript result tables, in that order. All examples and the abstract are expanded. On desktop, each category shows two paired-image examples per row; on smaller screens they stack. There is no bibliography or BibTeX section.
+The page presents motivation, abstract, dataset overview, dataset construction, all seven example categories, the baseline method, a navigation video, and original manuscript result tables, in that order. All examples and the abstract are expanded. On desktop, each category shows two paired-image examples per row; on smaller screens they stack. There is no bibliography or BibTeX section. The restrained typography and centered section layout follow the owner's SCTNav project page; no SCTNav author or institution details are included.
 
 The opening motivation uses the supplied horizontal `motivation.pdf`; the mobile layout stacks its two panels for readability. The environment-to-dataset composition combines eight supplied scene reconstructions with manuscript statistics. The first example in each of the seven categories preserves both the images and the modification instruction from Figure 3 of the final manuscript. Additional examples use illustrative instructions written to match the supplied image pairs; they are not presented as recovered dataset annotations. Target images are shown only for explanation and are not agent inputs.
 
-Dataset statistics, construction and baseline diagrams, category examples, and all result tables are based on the supplied final six-page manuscript, rather than the older manuscript directory. Approximately 6.88M navigation episodes is the manuscript's rounded count; its construction diagram reports 6,876,628. Evaluation uses 979 episodes in 36 unseen scenes. The results section contains direct, high-resolution renders of the manuscript's three tables, with their captions and values unchanged; no extra result charts are generated.
+Dataset statistics, category examples, and all result tables are based on the supplied final six-page manuscript. At the owner's request, the dataset-construction and baseline diagrams use complete, uncropped page renders of `method_dataset.pdf` and `baseline.pdf` from the supplied `ICME_v2_old/figures` directory. Approximately 6.88M navigation episodes is the manuscript's rounded count; the construction diagram reports 6,876,628. Evaluation uses 979 episodes in 36 unseen scenes. The results section contains direct, high-resolution renders of the manuscript's three tables, with their captions and values unchanged; no extra result charts are generated. Redundant chair and bed snapshots are omitted from the visible page; the chair snapshot is used only as the video poster.
 
 ## Anonymity
 
@@ -39,3 +39,5 @@ The visible page, PDF metadata, and asset names omit author and institution iden
 ## Credits and rights
 
 Adapted from [Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template) by Eliahu Horwitz, itself based on [Nerfies](https://nerfies.github.io/). The Bulma stylesheet is retained from the template. Website template changes are provided under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This notice does not relicense the manuscript, research images, benchmark assets, or video; those retain their respective rights.
+
+Inter is self-hosted under the SIL Open Font License; see `static/fonts/OFL.txt`.
