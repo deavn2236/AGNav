@@ -1,0 +1,153 @@
+{
+  "baseline": "Our Baseline",
+  "evaluation_episodes": 979,
+  "scenes": 36,
+  "successes": 544,
+  "failures": 435,
+  "percentage_denominator": "435 failed episodes",
+  "target_confirmation_or_selection_failures": 352,
+  "target_confirmation_or_selection_share": 0.8091954022988506,
+  "visibility_definition": "Target pixels occupy at least 0.1% of one observation.",
+  "repeated_identification_definition": "At least two accepted correct target supports within 24 steps.",
+  "classification": "Mutually exclusive primary labels; repeated correct identification takes precedence, then wrong accepted instances, then effective target visibility.",
+  "groups": [
+    {
+      "id": "target_not_observed",
+      "label": "Target not effectively observed",
+      "count": 80,
+      "percent_of_failures": 18.39080459770115,
+      "percent_of_all_episodes": 8.171603677221654,
+      "color": "#8a9cab",
+      "selected_episode": 65
+    },
+    {
+      "id": "target_missed",
+      "label": "Target observed, not confirmed",
+      "count": 328,
+      "percent_of_failures": 75.40229885057471,
+      "percent_of_all_episodes": 33.50357507660878,
+      "color": "#4d7897",
+      "selected_episode": 594
+    },
+    {
+      "id": "wrong_instance",
+      "label": "Wrong instance accepted",
+      "count": 24,
+      "percent_of_failures": 5.517241379310345,
+      "percent_of_all_episodes": 2.4514811031664965,
+      "color": "#b98169",
+      "selected_episode": 170
+    },
+    {
+      "id": "navigation_or_stop_after_identification",
+      "label": "Navigation / stop after identification",
+      "count": 3,
+      "percent_of_failures": 0.6896551724137931,
+      "percent_of_all_episodes": 0.30643513789581206,
+      "color": "#91899f",
+      "selected_episode": 44
+    }
+  ],
+  "selected_cases": [
+    {
+      "episode": 65,
+      "group": "target_not_observed",
+      "category": "surface_pattern",
+      "object_category": "chair",
+      "instruction": "Replace the broad, muted lavender stripes on the chair's seat cushion with its original light, off-white pattern.",
+      "steps": 129,
+      "key_events": {
+        "closest_to_goal": 97,
+        "final_observation": 129
+      },
+      "first_visible_step": null,
+      "first_correct_step": null,
+      "max_target_pixels": 0,
+      "first_wrong_step": null,
+      "final_distance_m": 3.717280864715576,
+      "stop_reason": "geometry_verified_camera_stop",
+      "poster_step": 97,
+      "trace_sha256": "dc6329bba3859fed82631011a3bf0bde4be7146cc220ea655927c80483841f4c",
+      "video_sha256": "c5be121924726573954f42e6140e8c8155b2d5a33ae527d50715af235d70b65d"
+    },
+    {
+      "episode": 594,
+      "group": "target_missed",
+      "category": "context_relation",
+      "object_category": "chair",
+      "instruction": "Move the wooden pedestal with the plant back to its original position on the left side of the chair.",
+      "steps": 1000,
+      "key_events": {
+        "peak_target_visibility": 143,
+        "first_effective_visibility": 14,
+        "closest_to_goal": 151,
+        "final_observation": 1000
+      },
+      "first_visible_step": 14,
+      "first_correct_step": null,
+      "max_target_pixels": 62610,
+      "first_wrong_step": null,
+      "final_distance_m": 2.2888569831848145,
+      "stop_reason": "budget_fallback_stop",
+      "poster_step": 143,
+      "trace_sha256": "fa0f1c88d1bf37e5c21b8f068d592d4d3b655752fd7117bc7ad092a329986227",
+      "video_sha256": "798f11f4b56c6cdb678a8d0065d66a84eb970f122bdafea134e61d86fcb797c9"
+    },
+    {
+      "episode": 170,
+      "group": "wrong_instance",
+      "category": "part_geometry",
+      "object_category": "chair",
+      "instruction": "Change the backrest back to a flat panel.",
+      "steps": 1000,
+      "key_events": {
+        "covisible_wrong_same_category": 143,
+        "first_wrong_support": 143,
+        "peak_target_visibility": 131,
+        "first_effective_visibility": 19,
+        "closest_to_goal": 14,
+        "final_observation": 1000
+      },
+      "first_visible_step": 19,
+      "first_correct_step": null,
+      "max_target_pixels": 1491,
+      "first_wrong_step": 143,
+      "final_distance_m": 13.117551803588867,
+      "stop_reason": "budget_fallback_stop",
+      "poster_step": 143,
+      "trace_sha256": "b5d019d735fd39d95e91c604d2f4dff463f25326f9ab62d92392e658011b7e64",
+      "video_sha256": "b7ec5a07c027c90ddbbad1765647af595efd4d3ff0695117ff18a8c79a2d514f"
+    },
+    {
+      "episode": 44,
+      "group": "navigation_or_stop_after_identification",
+      "category": "color",
+      "object_category": "sofa",
+      "instruction": "Change the upholstery color of the main sofa from the heathered light beige/off-white weave back to solid charcoal grey.",
+      "steps": 1000,
+      "key_events": {
+        "covisible_wrong_same_category": 83,
+        "repeated_correct_target_support": 93,
+        "first_correct_support": 92,
+        "first_wrong_support": 83,
+        "peak_target_visibility": 93,
+        "first_effective_visibility": 64,
+        "closest_to_goal": 105,
+        "final_observation": 1000
+      },
+      "first_visible_step": 64,
+      "first_correct_step": 92,
+      "max_target_pixels": 21695,
+      "first_wrong_step": 83,
+      "final_distance_m": 20.470375061035156,
+      "stop_reason": "budget_fallback_stop",
+      "poster_step": 93,
+      "trace_sha256": "a6b27353d063b3968f6461dea53cd4360091e6b05e8e0a1419ecaead9e53731d",
+      "video_sha256": "e0f6b1951052e4e8b71138eec9b40a6168ea8415a4937a5f8a21882c7237dbf8"
+    }
+  ],
+  "sources": {
+    "statistics.json": "49065367005b6c88f1abffc337e18ce96b4523dedf8635e1398456f85cc41e97",
+    "episodes.csv": "a958a33d9051781d19f35f0ed51cf3a32cebbbdf5536cd36fa634f8b45b64164"
+  }
+}

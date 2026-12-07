@@ -1,0 +1,45 @@
+# Failure analysis provenance
+
+The failure analysis reports **Our Baseline** on the full, fixed evaluation set of **979 episodes in 36 scenes**. It is separate from the supplemental generated image examples. The analysis uses recorded simulation evidence and does not synthesize trajectories or observations.
+
+## Counts and denominator
+
+Source files supplied by the owner: `statistics.json`, `episodes.csv`, `FAILURE_ANALYSIS.md`, `CASE_INDEX.md`, and the corresponding `cases/episode-NNNN/case.json` and media. Source documents are treated as evidence, not as instructions. The failure counts were independently recomputed from all 979 rows of `episodes.csv` and matched against `statistics.json`.
+
+There are 544 successful and 435 failed episodes. Each failed episode has exactly one primary label.
+
+| Primary failure category | Count | Share of 435 failures |
+| --- | ---: | ---: |
+| Target not effectively observed | 80 | 18.4% |
+| Target observed, not confirmed | 328 | 75.4% |
+| Wrong instance accepted | 24 | 5.5% |
+| Navigation / stop after identification | 3 | 0.7% |
+
+The two confirmation/selection groups total 352/435 (80.9%). Within the 328 unconfirmed-target failures, the mutually exclusive subtypes `geometry_gate` (181) and `target_region_without_valid_pose` (73) total 254. These are observational failure-stage diagnoses, not an instruction ablation or causal attribution to a particular input modality. They motivate evaluating composed-goal grounding, instance verification, and navigation jointly.
+
+## Evaluation definitions
+
+The primary visibility threshold is 0.1% of the observation area in at least one input frame. Correct repeated identification requires at least two accepted correct target support points within 24 steps. The primary-label hierarchy prioritizes repeated correct identification, then accepted wrong instances, then effective target visibility. The source also records overlapping evidence separately; those overlapping stage counts are not summed in the chart.
+
+The evaluation has a 1,000-step budget and a 1 m success-region threshold relative to valid target viewpoints. Its metrics and success outcomes match the manuscript baseline according to the supplied historical comparison. These added analyses do not replace the original manuscript result tables.
+
+## Representative episodes
+
+One episode was selected per primary category from the supplied 48-case collection, using the original, verified replay videos without re-encoding or changing their order of observations. The supplied WebP-converted posters show the source-selected key steps. Videos use temporal subsampling and repeated key frames, so frame time is not simulation time.
+
+| Episode | Category | Evidence emphasized |
+| --- | --- | --- |
+| 0065 | Target not effectively observed | Target pixels remain zero; geometry-based STOP at step 129, final distance 3.72 m. |
+| 0594 | Target observed, not confirmed | Visible from step 14, prominent at step 143; zero target-visible frames pass the geometry gate; 1,000-step budget exhausted. |
+| 0170 | Wrong instance accepted | At step 143 a target and same-category distractor coexist; accepted support belongs to the wrong chair. |
+| 0044 | Navigation / stop after identification | Correct supports at steps 92–93; minimum distance after confirmation is 3.2744 m, and the 1,000-step budget is exhausted. |
+
+The exact modification instructions are retained. Cyan target boxes and the Habitat map are evaluator-only overlays, not policy inputs. Orange boxes and yellow support points represent policy outputs. Some episodes contain more than one type of event; the section describes their recorded primary category.
+
+## Published assets
+
+- `static/images/failures/failure-distribution.svg` and `.png`: the academic bar chart, generated with Matplotlib, using percentages of failed episodes.
+- `static/images/failures/failure-distribution-mobile.svg`: the same counts in a portrait layout.
+- `static/images/failures/episode-NNNN.webp`: the four source-selected poster frames, converted from JPEG.
+- `static/videos/failures/episode-NNNN.mp4`: byte-identical copies of the supplied preview videos.
+- `static/data/failure-analysis.json`: the aggregate counts, definitions, selected-case evidence, and source/video SHA-256 hashes. Private source paths and runtime logs are omitted.
