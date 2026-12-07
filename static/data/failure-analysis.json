@@ -72,9 +72,10 @@
       "stop_reason": "geometry_verified_camera_stop",
       "poster_step": 97,
       "trace_sha256": "dc6329bba3859fed82631011a3bf0bde4be7146cc220ea655927c80483841f4c",
-      "video_sha256": "c5be121924726573954f42e6140e8c8155b2d5a33ae527d50715af235d70b65d",
+      "video_sha256": "9aea50603463ca653647717e4b52e3a6f144a42c0cd5a560c2bc5f0ccdbb070b",
       "source_video": "preview.mp4",
-      "mixed_correct_wrong": false
+      "mixed_correct_wrong": false,
+      "source_video_sha256": "c5be121924726573954f42e6140e8c8155b2d5a33ae527d50715af235d70b65d"
     },
     {
       "episode": 594,
@@ -97,9 +98,10 @@
       "stop_reason": "budget_fallback_stop",
       "poster_step": 143,
       "trace_sha256": "fa0f1c88d1bf37e5c21b8f068d592d4d3b655752fd7117bc7ad092a329986227",
-      "video_sha256": "798f11f4b56c6cdb678a8d0065d66a84eb970f122bdafea134e61d86fcb797c9",
+      "video_sha256": "6e09b8bb5884c259a3ad4577e8e2880ff681f3a282f9cd733a0294dd61b62b9a",
       "source_video": "preview.mp4",
-      "mixed_correct_wrong": false
+      "mixed_correct_wrong": false,
+      "source_video_sha256": "798f11f4b56c6cdb678a8d0065d66a84eb970f122bdafea134e61d86fcb797c9"
     },
     {
       "episode": 627,
@@ -123,9 +125,10 @@
       "stop_reason": "geometry_verified_camera_stop",
       "poster_step": 239,
       "trace_sha256": "c33a6b994f64ef2f48332cbc22c8641ec542611aaf9cdbc7f28e0a2802c8c7b0",
-      "video_sha256": "717acb336c01db876dd1eb798daba1b8efc40d72ee77a86091fc4c5252413542",
+      "video_sha256": "3750df0c430bfc251e2ac81f2a52856578c146f8fa1d338af6651eef07b4a6d1",
       "source_video": "episode-0627_材质.mp4",
-      "mixed_correct_wrong": false
+      "mixed_correct_wrong": false,
+      "source_video_sha256": "717acb336c01db876dd1eb798daba1b8efc40d72ee77a86091fc4c5252413542"
     },
     {
       "episode": 748,
@@ -152,13 +155,26 @@
       "stop_reason": "budget_fallback_stop",
       "poster_step": 14,
       "trace_sha256": "4c603b069be4c9eff2a23c3a5877ddbf3bb5fd4004e484048161983c8ec8b52e",
-      "video_sha256": "9436e9f006e0611f830ca7422de46c9180d788f6f1df88e09234de4909966939",
+      "video_sha256": "cd37994d151a3acbe9f8606ccdb853640345fae0c69d33dae6e23dfa682d15d4",
       "source_video": "episode-0748_颜色.mp4",
-      "mixed_correct_wrong": true
+      "mixed_correct_wrong": true,
+      "source_video_sha256": "9436e9f006e0611f830ca7422de46c9180d788f6f1df88e09234de4909966939"
     }
   ],
   "sources": {
     "statistics.json": "49065367005b6c88f1abffc337e18ce96b4523dedf8635e1398456f85cc41e97",
     "episodes.csv": "a958a33d9051781d19f35f0ed51cf3a32cebbbdf5536cd36fa634f8b45b64164"
+  },
+  "video_presentation": {
+    "operation": "Remove the embedded top status bar; preserve observation order and timing.",
+    "crop_top_px": 46,
+    "source_size": [
+      1344,
+      750
+    ],
+    "published_size": [
+      1344,
+      704
+    ]
   }
 }

@@ -25,7 +25,7 @@ The evaluation has a 1,000-step budget and a 1 m success-region threshold relati
 
 ## Representative episodes
 
-One episode was selected per primary category from the supplied 48-case collection, using the original, verified replay videos without re-encoding or changing their order of observations. The supplied WebP-converted posters show the source-selected key steps. Videos use temporal subsampling and repeated key frames, so frame time is not simulation time.
+One episode was selected per primary category from the supplied 48-case collection, using the original, verified replay videos. At the owner's request, the embedded 46-pixel top status bar is cropped from all four videos and their posters, changing the frame size from 1344 × 750 to 1344 × 704. The videos are re-encoded as H.264 without changing the frame count, playback timing, or order of observations. Posters retain the source-selected key steps. Videos use temporal subsampling and repeated key frames, so frame time is not simulation time.
 
 | Episode | Category | Evidence emphasized |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ One episode was selected per primary category from the supplied 48-case collecti
 | 0627 | Target Misidentification | A same-category wrong chair is accepted at step 239; no correct target support; final distance 4.31 m at step 292. |
 | 0748 | Post-identification Execution Failure | First correct support at step 11, repeated correct identification at step 14; minimum distance after confirmation is 2.9897 m, and the 1,000-step budget is exhausted. |
 
-The owner explicitly selected `episode-0627_材质.mp4` and `episode-0748_颜色.mp4` from the categorized-video directory for the third and fourth examples. The published copies match those exact files. The page omits standalone episode/category subtitles and the standalone color legend; source video overlays are retained. Episode numbers remain in the data and provenance for traceability.
+The owner explicitly selected `episode-0627_材质.mp4` and `episode-0748_颜色.mp4` from the categorized-video directory for the third and fourth examples. Those exact files are the inputs to the header crop; the original source files remain unchanged. The page omits standalone episode/category subtitles and the standalone color legend. Panel titles and evidence overlays below the removed top bar are retained. Episode numbers and both source and published video hashes remain in the data and provenance for traceability.
 
 The exact modification instructions are retained. Cyan target boxes and the Habitat map are evaluator-only overlays, not policy inputs. Orange boxes and yellow support points represent policy outputs. Some episodes contain more than one type of event; the section describes their recorded primary category.
 
@@ -42,6 +42,6 @@ The exact modification instructions are retained. Cyan target boxes and the Habi
 
 - `static/images/failures/failure-distribution.svg` and `.png`: the academic bar chart, generated with Matplotlib, using percentages of failed episodes.
 - `static/images/failures/failure-distribution-mobile.svg`: the same counts in a portrait layout.
-- `static/images/failures/episode-NNNN.webp`: the four source-selected poster frames, converted from JPEG.
-- `static/videos/failures/episode-NNNN.mp4`: byte-identical copies of the supplied preview videos.
-- `static/data/failure-analysis.json`: the aggregate counts, definitions, selected-case evidence, and source/video SHA-256 hashes. Private source paths and runtime logs are omitted.
+- `static/images/failures/episode-NNNN.webp`: the four source-selected poster frames, with the same 46-pixel header crop as the videos, converted from JPEG.
+- `static/videos/failures/episode-NNNN.mp4`: the supplied preview videos with only the top status bar removed, encoded as H.264 at the original frame rate and duration.
+- `static/data/failure-analysis.json`: the aggregate counts, definitions, selected-case evidence, source and published video SHA-256 hashes, and crop dimensions. Private source paths and runtime logs are omitted.
