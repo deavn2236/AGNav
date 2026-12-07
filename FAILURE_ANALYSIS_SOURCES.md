@@ -8,6 +8,8 @@ Source files supplied by the owner: `statistics.json`, `episodes.csv`, `FAILURE_
 
 There are 544 successful and 435 failed episodes. Each failed episode has exactly one primary label.
 
+The public page and figures display percentages only, relative to failed episodes. Exact counts and the classification and replay details are retained in this provenance file and the source data. The public case descriptions summarize the observed failure without step-by-step metrics.
+
 | Primary failure category | Count | Share of 435 failures |
 | --- | ---: | ---: |
 | Target Observation Failure | 80 | 18.4% |
@@ -45,3 +47,5 @@ The exact modification instructions are retained. Cyan target boxes and the Habi
 - `static/images/failures/episode-NNNN.webp`: the four source-selected poster frames, with the same 46-pixel header crop as the videos, converted from JPEG.
 - `static/videos/failures/episode-NNNN.mp4`: the supplied preview videos with only the top status bar removed, encoded as H.264 at the original frame rate and duration.
 - `static/data/failure-analysis.json`: the aggregate counts, definitions, selected-case evidence, source and published video SHA-256 hashes, and crop dimensions. Private source paths and runtime logs are omitted.
+
+All page videos use muted, inline autoplay and looping. Videos pause outside the viewport or while the page is hidden, and resume automatically when visible. The navigation and failure videos retain playback controls.

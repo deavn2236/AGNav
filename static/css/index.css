@@ -267,7 +267,6 @@ dialog p { font-size: .875rem; color: var(--muted); margin: 12px 0 0; }
 .failure-case-notes blockquote,.failure-case-notes p { margin:0;font-size:1rem;line-height:1.75; }
 .failure-case-notes blockquote { color:#37485a; }
 .failure-video { display:block;width:100%;height:auto;aspect-ratio:1344/704;background:#f5f7f8; }
-.failure-protocol { margin-top:28px; }
 @media(max-width:700px) {
   .failure-intro { text-align:left; }
   .failure-distribution { max-width:430px; }
