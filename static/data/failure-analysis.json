@@ -13,7 +13,8 @@
   "groups": [
     {
       "id": "target_not_observed",
-      "label": "Target not effectively observed",
+      "label": "Target Observation Failure",
+      "definition": "The agent does not obtain an effective visual observation of the true target.",
       "count": 80,
       "percent_of_failures": 18.39080459770115,
       "percent_of_all_episodes": 8.171603677221654,
@@ -22,7 +23,8 @@
     },
     {
       "id": "target_missed",
-      "label": "Target observed, not confirmed",
+      "label": "Missed Target Identification",
+      "definition": "The true target is effectively visible, but its identity is not confirmed; accepted wrong instances are classified separately.",
       "count": 328,
       "percent_of_failures": 75.40229885057471,
       "percent_of_all_episodes": 33.50357507660878,
@@ -31,21 +33,23 @@
     },
     {
       "id": "wrong_instance",
-      "label": "Wrong instance accepted",
+      "label": "Target Misidentification",
+      "definition": "A non-target object is accepted as the goal, without repeated correct identification of the true target.",
       "count": 24,
       "percent_of_failures": 5.517241379310345,
       "percent_of_all_episodes": 2.4514811031664965,
       "color": "#b98169",
-      "selected_episode": 170
+      "selected_episode": 627
     },
     {
       "id": "navigation_or_stop_after_identification",
-      "label": "Navigation / stop after identification",
+      "label": "Post-identification Execution Failure",
+      "definition": "The true target is correctly identified, but subsequent planning, movement or stopping does not meet the success conditions.",
       "count": 3,
       "percent_of_failures": 0.6896551724137931,
       "percent_of_all_episodes": 0.30643513789581206,
       "color": "#91899f",
-      "selected_episode": 44
+      "selected_episode": 748
     }
   ],
   "selected_cases": [
@@ -68,7 +72,9 @@
       "stop_reason": "geometry_verified_camera_stop",
       "poster_step": 97,
       "trace_sha256": "dc6329bba3859fed82631011a3bf0bde4be7146cc220ea655927c80483841f4c",
-      "video_sha256": "c5be121924726573954f42e6140e8c8155b2d5a33ae527d50715af235d70b65d"
+      "video_sha256": "c5be121924726573954f42e6140e8c8155b2d5a33ae527d50715af235d70b65d",
+      "source_video": "preview.mp4",
+      "mixed_correct_wrong": false
     },
     {
       "episode": 594,
@@ -91,59 +97,64 @@
       "stop_reason": "budget_fallback_stop",
       "poster_step": 143,
       "trace_sha256": "fa0f1c88d1bf37e5c21b8f068d592d4d3b655752fd7117bc7ad092a329986227",
-      "video_sha256": "798f11f4b56c6cdb678a8d0065d66a84eb970f122bdafea134e61d86fcb797c9"
+      "video_sha256": "798f11f4b56c6cdb678a8d0065d66a84eb970f122bdafea134e61d86fcb797c9",
+      "source_video": "preview.mp4",
+      "mixed_correct_wrong": false
     },
     {
-      "episode": 170,
+      "episode": 627,
       "group": "wrong_instance",
-      "category": "part_geometry",
+      "category": "material",
       "object_category": "chair",
-      "instruction": "Change the backrest back to a flat panel.",
-      "steps": 1000,
+      "instruction": "Restore the chair's backrest to its original woven cane material.",
+      "steps": 292,
       "key_events": {
-        "covisible_wrong_same_category": 143,
-        "first_wrong_support": 143,
-        "peak_target_visibility": 131,
-        "first_effective_visibility": 19,
-        "closest_to_goal": 14,
-        "final_observation": 1000
+        "first_wrong_support": 239,
+        "peak_target_visibility": 224,
+        "first_effective_visibility": 169,
+        "closest_to_goal": 228,
+        "final_observation": 292
       },
-      "first_visible_step": 19,
+      "first_visible_step": 169,
       "first_correct_step": null,
-      "max_target_pixels": 1491,
-      "first_wrong_step": 143,
-      "final_distance_m": 13.117551803588867,
-      "stop_reason": "budget_fallback_stop",
-      "poster_step": 143,
-      "trace_sha256": "b5d019d735fd39d95e91c604d2f4dff463f25326f9ab62d92392e658011b7e64",
-      "video_sha256": "b7ec5a07c027c90ddbbad1765647af595efd4d3ff0695117ff18a8c79a2d514f"
+      "max_target_pixels": 21586,
+      "first_wrong_step": 239,
+      "final_distance_m": 4.30595064163208,
+      "stop_reason": "geometry_verified_camera_stop",
+      "poster_step": 239,
+      "trace_sha256": "c33a6b994f64ef2f48332cbc22c8641ec542611aaf9cdbc7f28e0a2802c8c7b0",
+      "video_sha256": "717acb336c01db876dd1eb798daba1b8efc40d72ee77a86091fc4c5252413542",
+      "source_video": "episode-0627_材质.mp4",
+      "mixed_correct_wrong": false
     },
     {
-      "episode": 44,
+      "episode": 748,
       "group": "navigation_or_stop_after_identification",
       "category": "color",
-      "object_category": "sofa",
-      "instruction": "Change the upholstery color of the main sofa from the heathered light beige/off-white weave back to solid charcoal grey.",
+      "object_category": "chair",
+      "instruction": "Revert the upholstery of the rightmost chair's seat and backrest to its original dark brown color, restoring the specific texture and shading details.",
       "steps": 1000,
       "key_events": {
-        "covisible_wrong_same_category": 83,
-        "repeated_correct_target_support": 93,
-        "first_correct_support": 92,
-        "first_wrong_support": 83,
-        "peak_target_visibility": 93,
-        "first_effective_visibility": 64,
-        "closest_to_goal": 105,
+        "covisible_wrong_same_category": 4,
+        "repeated_correct_target_support": 14,
+        "first_correct_support": 11,
+        "first_wrong_support": 4,
+        "peak_target_visibility": 6,
+        "first_effective_visibility": 4,
+        "closest_to_goal": 0,
         "final_observation": 1000
       },
-      "first_visible_step": 64,
-      "first_correct_step": 92,
-      "max_target_pixels": 21695,
-      "first_wrong_step": 83,
-      "final_distance_m": 20.470375061035156,
+      "first_visible_step": 4,
+      "first_correct_step": 11,
+      "max_target_pixels": 14339,
+      "first_wrong_step": 4,
+      "final_distance_m": 3.866924285888672,
       "stop_reason": "budget_fallback_stop",
-      "poster_step": 93,
-      "trace_sha256": "a6b27353d063b3968f6461dea53cd4360091e6b05e8e0a1419ecaead9e53731d",
-      "video_sha256": "e0f6b1951052e4e8b71138eec9b40a6168ea8415a4937a5f8a21882c7237dbf8"
+      "poster_step": 14,
+      "trace_sha256": "4c603b069be4c9eff2a23c3a5877ddbf3bb5fd4004e484048161983c8ec8b52e",
+      "video_sha256": "9436e9f006e0611f830ca7422de46c9180d788f6f1df88e09234de4909966939",
+      "source_video": "episode-0748_颜色.mp4",
+      "mixed_correct_wrong": true
     }
   ],
   "sources": {

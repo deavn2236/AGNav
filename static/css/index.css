@@ -258,13 +258,10 @@ dialog p { font-size: .875rem; color: var(--muted); margin: 12px 0 0; }
 .failure-examples-heading { margin:40px 0 16px; }
 .failure-examples-heading h3 { font-size:1.4rem;margin-bottom:12px; }
 .failure-examples-heading p { margin:0; }
-.failure-overlay-legend { display:flex;flex-wrap:wrap;gap:5px 24px;font-size:.875rem;margin:0 0 30px; }
-.overlay-target { color:#237b83; }.overlay-candidate { color:#9a6033; }.overlay-support { color:#86711d; }
 .failure-case { margin-top:32px;padding-top:26px;border-top:1px solid var(--line); }
 .failure-case+.failure-case { margin-top:42px; }
-.failure-case-heading { display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin-bottom:18px; }
+.failure-case-heading { margin-bottom:18px; }
 .failure-case-heading h3 { font-size:1.25rem;font-weight:650; }
-.failure-case-heading>span { font-size:.875rem;white-space:nowrap;color:var(--muted); }
 .failure-case-notes { display:grid;grid-template-columns:.9fr 1.25fr;gap:32px;margin-bottom:22px; }
 .failure-case-notes h4 { font-size:.875rem;color:var(--muted);font-weight:500;margin:0 0 6px; }
 .failure-case-notes blockquote,.failure-case-notes p { margin:0;font-size:1rem;line-height:1.75; }
@@ -275,10 +272,8 @@ dialog p { font-size: .875rem; color: var(--muted); margin: 12px 0 0; }
   .failure-intro { text-align:left; }
   .failure-distribution { max-width:430px; }
   .failure-distribution figcaption { text-align:left; }
-  .failure-case-heading { display:block; }
   .failure-case-heading h3 { font-size:1.2rem;margin-bottom:7px; }
   .failure-case-notes { grid-template-columns:1fr;gap:17px; }
-  .failure-overlay-legend { display:block; }.failure-overlay-legend span { display:block; }
   .failure-case+.failure-case { margin-top:30px; }
   .failure-video { min-height:0; }
 }

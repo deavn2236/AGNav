@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/index.css?v=7">
+  <link rel="stylesheet" href="static/css/index.css?v=8">
   <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="static/images/motivation/poster.webp?v=6" as="image">
   <script defer src="static/js/data.js?v=6"></script>
@@ -143,50 +143,49 @@
         <div class="section-heading"><h2 id="failure-analysis-title">Failure Analysis</h2></div>
         <p class="failure-intro">We analyze all 979 evaluation episodes of <strong>Our Baseline</strong>: 544 succeed and 435 fail. The four primary failure categories below are mutually exclusive.</p>
         <figure class="failure-distribution paper-figure">
-          <button class="zoom-image" data-full="static/images/failures/failure-distribution.svg" aria-label="Enlarge the failure distribution chart">
-            <picture><source media="(max-width: 700px)" srcset="static/images/failures/failure-distribution-mobile.svg"><img src="static/images/failures/failure-distribution.svg" width="1080" height="360" loading="lazy" alt="Shares of 435 failed episodes: target not effectively observed, 80 (18.4%); target observed but not confirmed, 328 (75.4%); wrong instance accepted, 24 (5.5%); navigation or stopping after identification, 3 (0.7%)."></picture>
+          <button class="zoom-image" data-full="static/images/failures/failure-distribution.svg?v=2" aria-label="Enlarge the failure distribution chart">
+            <picture><source media="(max-width: 700px)" srcset="static/images/failures/failure-distribution-mobile.svg?v=2"><img src="static/images/failures/failure-distribution.svg?v=2" width="1080" height="360" loading="lazy" alt="Shares of 435 failed episodes: Target Observation Failure, 80 (18.4%); Missed Target Identification, 328 (75.4%); Target Misidentification, 24 (5.5%); Post-identification Execution Failure, 3 (0.7%)."></picture>
           </button>
-          <figcaption>Failure distribution of Our Baseline. Percentages use the <strong>435 failed episodes</strong> as the denominator. <a href="static/images/failures/failure-distribution.png" download>Download figure</a> · <a href="static/data/failure-analysis.json" target="_blank" rel="noopener">Counts and definitions</a></figcaption>
+          <figcaption>Failure distribution of Our Baseline. Percentages use the <strong>435 failed episodes</strong> as the denominator. <a href="static/images/failures/failure-distribution.png?v=2" download>Download figure</a> · <a href="static/data/failure-analysis.json?v=2" target="_blank" rel="noopener">Counts and definitions</a></figcaption>
         </figure>
         <div class="failure-interpretation">
           <p><strong>Target confirmation and instance selection account for 352 of 435 failures (80.9%).</strong> These results motivate AGNav’s joint evaluation of goal grounding, instance verification, and navigation: seeing an object of the right category or reaching the vicinity of a goal is insufficient to establish success. The agent must identify and reach the specific instance described by the reference image and relative instruction.</p>
           <p>Missed confirmations also expose a verification bottleneck: 254 of 328 such failures involve geometric gating or an invalid reference pose. This diagnosis identifies where the baseline struggles within the composed-goal setting.</p>
         </div>
-        <div class="failure-examples-heading"><h3>Representative Episodes</h3><p>One recorded episode for each failure category. Videos preserve the supplied replay and its evaluation overlays; playback is temporally subsampled, with pauses at key events.</p></div>
-        <p class="failure-overlay-legend"><span class="overlay-target">Cyan: true target extent</span><span class="overlay-candidate">Orange: policy candidate</span><span class="overlay-support">Yellow: accepted support point</span></p>
+        <div class="failure-examples-heading"><h3>Representative Failures</h3><p>One recorded example of each failure type, with its original modification instruction and a brief description of the failure.</p></div>
         <article class="failure-case" id="failure-case-0065">
-          <div class="failure-case-heading"><h3>Target not effectively observed</h3><span>Episode 0065 · Surface pattern</span></div>
+          <div class="failure-case-heading"><h3>Target Observation Failure</h3></div>
           <div class="failure-case-notes">
             <div><h4>Modification instruction</h4><blockquote>“Replace the broad, muted lavender stripes on the chair&#x27;s seat cushion with its original light, off-white pattern.”</blockquote></div>
             <div><h4>Observed failure</h4><p>The intended chair never appears in any input frame (zero target pixels throughout the episode). A reference-scene geometry check triggers STOP at step 129, leaving the agent 3.72 m from the goal. The instance itself has never been verified.</p></div>
           </div>
-          <video class="failure-video" controls muted playsinline preload="none" width="1344" height="750" poster="static/images/failures/episode-0065.webp" aria-label="Recorded failure episode 0065: Target not effectively observed"><source src="static/videos/failures/episode-0065.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/failures/episode-0065.mp4">Download this recorded episode</a>.</video>
+          <video class="failure-video" controls muted playsinline preload="none" width="1344" height="750" poster="static/images/failures/episode-0065.webp" aria-label="Recorded example: Target Observation Failure"><source src="static/videos/failures/episode-0065.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/failures/episode-0065.mp4">Download this recorded episode</a>.</video>
         </article>
         <article class="failure-case" id="failure-case-0594">
-          <div class="failure-case-heading"><h3>Target observed, not confirmed</h3><span>Episode 0594 · Context relation</span></div>
+          <div class="failure-case-heading"><h3>Missed Target Identification</h3></div>
           <div class="failure-case-notes">
             <div><h4>Modification instruction</h4><blockquote>“Move the wooden pedestal with the plant back to its original position on the left side of the chair.”</blockquote></div>
             <div><h4>Observed failure</h4><p>The chair is first effectively visible at step 14 and occupies a large part of the image at step 143. Geometric verification never passes while the target is visible. The agent exhausts its 1,000-step budget without confirming the target.</p></div>
           </div>
-          <video class="failure-video" controls muted playsinline preload="none" width="1344" height="750" poster="static/images/failures/episode-0594.webp" aria-label="Recorded failure episode 0594: Target observed, not confirmed"><source src="static/videos/failures/episode-0594.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/failures/episode-0594.mp4">Download this recorded episode</a>.</video>
+          <video class="failure-video" controls muted playsinline preload="none" width="1344" height="750" poster="static/images/failures/episode-0594.webp" aria-label="Recorded example: Missed Target Identification"><source src="static/videos/failures/episode-0594.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/failures/episode-0594.mp4">Download this recorded episode</a>.</video>
         </article>
-        <article class="failure-case" id="failure-case-0170">
-          <div class="failure-case-heading"><h3>Wrong instance accepted</h3><span>Episode 0170 · Part geometry</span></div>
+        <article class="failure-case" id="failure-case-0627">
+          <div class="failure-case-heading"><h3>Target Misidentification</h3></div>
           <div class="failure-case-notes">
-            <div><h4>Modification instruction</h4><blockquote>“Change the backrest back to a flat panel.”</blockquote></div>
-            <div><h4>Observed failure</h4><p>At step 143, the intended chair and a same-category distractor are both visible. The policy accepts a support point on the wrong chair. Recognizing the category does not resolve which instance satisfies the reference and modification.</p></div>
+            <div><h4>Modification instruction</h4><blockquote>“Restore the chair&#x27;s backrest to its original woven cane material.”</blockquote></div>
+            <div><h4>Observed failure</h4><p>At step 239, the policy accepts a support point on another chair instead of the intended target. No correct target support is recorded. The episode ends at step 292, with the agent still 4.31 m from the goal.</p></div>
           </div>
-          <video class="failure-video" controls muted playsinline preload="none" width="1344" height="750" poster="static/images/failures/episode-0170.webp" aria-label="Recorded failure episode 0170: Wrong instance accepted"><source src="static/videos/failures/episode-0170.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/failures/episode-0170.mp4">Download this recorded episode</a>.</video>
+          <video class="failure-video" controls muted playsinline preload="none" width="1344" height="750" poster="static/images/failures/episode-0627.webp" aria-label="Recorded example: Target Misidentification"><source src="static/videos/failures/episode-0627.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/failures/episode-0627.mp4">Download this recorded episode</a>.</video>
         </article>
-        <article class="failure-case" id="failure-case-0044">
-          <div class="failure-case-heading"><h3>Navigation / stop after identification</h3><span>Episode 0044 · Color</span></div>
+        <article class="failure-case" id="failure-case-0748">
+          <div class="failure-case-heading"><h3>Post-identification Execution Failure</h3></div>
           <div class="failure-case-notes">
-            <div><h4>Modification instruction</h4><blockquote>“Change the upholstery color of the main sofa from the heathered light beige/off-white weave back to solid charcoal grey.”</blockquote></div>
-            <div><h4>Observed failure</h4><p>The policy accepts correct target support at steps 92 and 93. After confirmation, it never enters the success region and eventually exhausts its 1,000-step budget. Correct identification must still be followed by successful navigation and stopping.</p></div>
+            <div><h4>Modification instruction</h4><blockquote>“Revert the upholstery of the rightmost chair&#x27;s seat and backrest to its original dark brown color, restoring the specific texture and shading details.”</blockquote></div>
+            <div><h4>Observed failure</h4><p>Correct target support is first recorded at step 11, and repeated correct identification is established at step 14. The agent then fails to enter the success region and exhausts its 1,000-step budget, ending 3.87 m from the goal.</p></div>
           </div>
-          <video class="failure-video" controls muted playsinline preload="none" width="1344" height="750" poster="static/images/failures/episode-0044.webp" aria-label="Recorded failure episode 0044: Navigation / stop after identification"><source src="static/videos/failures/episode-0044.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/failures/episode-0044.mp4">Download this recorded episode</a>.</video>
+          <video class="failure-video" controls muted playsinline preload="none" width="1344" height="750" poster="static/images/failures/episode-0748.webp" aria-label="Recorded example: Post-identification Execution Failure"><source src="static/videos/failures/episode-0748.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/failures/episode-0748.mp4">Download this recorded episode</a>.</video>
         </article>
-        <p class="section-footnote failure-protocol">Effective visibility requires target pixels to occupy at least 0.1% of one observation. Repeated correct identification requires at least two accepted target support points within 24 steps. Primary labels prioritize repeated correct identification, then accepted wrong instances, then effective target visibility. Ground-truth overlays and the Habitat map are for evaluation only; they are not policy inputs. The cases illustrate logged failure stages rather than a causal ablation of the modification instruction.</p>
+        <p class="section-footnote failure-protocol">Effective visibility requires target pixels to occupy at least 0.1% of one observation. Repeated correct identification requires at least two accepted target support points within 24 steps. Primary labels prioritize repeated correct identification, then accepted wrong instances, then effective target visibility. Ground-truth overlays and the Habitat map are for evaluation only; they are not policy inputs. Playback is temporally subsampled, with pauses at key events. The cases illustrate logged failure stages rather than a causal ablation of the modification instruction.</p>
       </div>
     </section>
   </main>

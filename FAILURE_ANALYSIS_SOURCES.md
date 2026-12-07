@@ -10,10 +10,10 @@ There are 544 successful and 435 failed episodes. Each failed episode has exactl
 
 | Primary failure category | Count | Share of 435 failures |
 | --- | ---: | ---: |
-| Target not effectively observed | 80 | 18.4% |
-| Target observed, not confirmed | 328 | 75.4% |
-| Wrong instance accepted | 24 | 5.5% |
-| Navigation / stop after identification | 3 | 0.7% |
+| Target Observation Failure | 80 | 18.4% |
+| Missed Target Identification | 328 | 75.4% |
+| Target Misidentification | 24 | 5.5% |
+| Post-identification Execution Failure | 3 | 0.7% |
 
 The two confirmation/selection groups total 352/435 (80.9%). Within the 328 unconfirmed-target failures, the mutually exclusive subtypes `geometry_gate` (181) and `target_region_without_valid_pose` (73) total 254. These are observational failure-stage diagnoses, not an instruction ablation or causal attribution to a particular input modality. They motivate evaluating composed-goal grounding, instance verification, and navigation jointly.
 
@@ -29,10 +29,12 @@ One episode was selected per primary category from the supplied 48-case collecti
 
 | Episode | Category | Evidence emphasized |
 | --- | --- | --- |
-| 0065 | Target not effectively observed | Target pixels remain zero; geometry-based STOP at step 129, final distance 3.72 m. |
-| 0594 | Target observed, not confirmed | Visible from step 14, prominent at step 143; zero target-visible frames pass the geometry gate; 1,000-step budget exhausted. |
-| 0170 | Wrong instance accepted | At step 143 a target and same-category distractor coexist; accepted support belongs to the wrong chair. |
-| 0044 | Navigation / stop after identification | Correct supports at steps 92–93; minimum distance after confirmation is 3.2744 m, and the 1,000-step budget is exhausted. |
+| 0065 | Target Observation Failure | Target pixels remain zero; geometry-based STOP at step 129, final distance 3.72 m. |
+| 0594 | Missed Target Identification | Visible from step 14, prominent at step 143; zero target-visible frames pass the geometry gate; 1,000-step budget exhausted. |
+| 0627 | Target Misidentification | A same-category wrong chair is accepted at step 239; no correct target support; final distance 4.31 m at step 292. |
+| 0748 | Post-identification Execution Failure | First correct support at step 11, repeated correct identification at step 14; minimum distance after confirmation is 2.9897 m, and the 1,000-step budget is exhausted. |
+
+The owner explicitly selected `episode-0627_材质.mp4` and `episode-0748_颜色.mp4` from the categorized-video directory for the third and fourth examples. The published copies match those exact files. The page omits standalone episode/category subtitles and the standalone color legend; source video overlays are retained. Episode numbers remain in the data and provenance for traceability.
 
 The exact modification instructions are retained. Cyan target boxes and the Habitat map are evaluator-only overlays, not policy inputs. Orange boxes and yellow support points represent policy outputs. Some episodes contain more than one type of event; the section describes their recorded primary category.
 
