@@ -126,15 +126,21 @@
         <div class="section-heading">
           <h2 id="results-title">Quantitative Results</h2>
         </div>
-        <p class="failure-intro">On the 979 test episodes in unseen scenes, the full baseline achieves <strong>62.6% success rate (SR)</strong> and <strong>28.1% success weighted by path length (SPL)</strong>.</p>
+        <p class="failure-intro">Our baseline leads all seven modification categories in success rate (SR) and success weighted by path length (SPL), reaching <strong>62.6% SR</strong> and <strong>28.1% SPL</strong> overall.</p>
         <figure class="paper-figure result-main">
           <div class="table-image-scroll" tabindex="0" role="region" aria-label="Overall benchmark results from the paper; scroll horizontally on small screens">
             <button class="zoom-image" data-full="static/images/figures/results-overall.webp?v=2" aria-label="Enlarge the original overall benchmark results table"><img src="static/images/figures/results-overall.webp?v=2" width="3120" height="1320" loading="lazy" alt="Original manuscript Table 1: performance comparison across seven modification categories and overall, grouped by goal-specification paradigm. Our baseline achieves 62.6 percent SR and 28.1 percent SPL."></button>
           </div>
         </figure>
         <div class="result-secondary-grid">
-          <figure class="paper-figure"><button class="zoom-image" data-full="static/images/figures/results-adaptation.webp?v=2" aria-label="Enlarge the original goal modality adaptation results"><img src="static/images/figures/results-adaptation.webp?v=2" width="1572" height="1020" loading="lazy" alt="Original manuscript Table 2: goal modality adaptations and ablations. The baseline achieves 55.8% SR with the image alone, 18.9% with text alone, and 62.6% with both."></button></figure>
-          <figure class="paper-figure"><button class="zoom-image" data-full="static/images/figures/results-difficulty.webp?v=2" aria-label="Enlarge the original task difficulty results"><img src="static/images/figures/results-difficulty.webp?v=2" width="1536" height="864" loading="lazy" alt="Original manuscript Table 3: navigation performance across low and high recognition and navigation difficulty levels."></button></figure>
+          <figure class="paper-figure">
+            <button class="zoom-image" data-full="static/images/figures/results-adaptation.webp?v=2" aria-label="Enlarge the original goal modality adaptation results"><img src="static/images/figures/results-adaptation.webp?v=2" width="1572" height="1020" loading="lazy" alt="Original manuscript Table 2: goal modality adaptations and ablations. The baseline achieves 55.8% SR with the image alone, 18.9% with text alone, and 62.6% with both."></button>
+            <figcaption>Combining the reference image and modification description improves both SR and SPL over using either input alone.</figcaption>
+          </figure>
+          <figure class="paper-figure">
+            <button class="zoom-image" data-full="static/images/figures/results-difficulty.webp?v=2" aria-label="Enlarge the original task difficulty results"><img src="static/images/figures/results-difficulty.webp?v=2" width="1536" height="864" loading="lazy" alt="Original manuscript Table 3: navigation performance across low and high recognition and navigation difficulty levels."></button>
+            <figcaption>Our baseline’s success rate drops more when the target is hard to distinguish from similar objects than when the route is complex.</figcaption>
+          </figure>
         </div>
         <p class="section-footnote">Click an image to enlarge it. The wide table can be scrolled horizontally on small screens.</p>
       </div>
