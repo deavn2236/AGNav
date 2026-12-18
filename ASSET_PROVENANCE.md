@@ -14,21 +14,21 @@ The following original PPT media supply the first reference/target pair in each 
 
 | Category | Reference | Target |
 | --- | --- | --- |
-| Color | image81 | image80 |
-| Material | image70 | image88 |
-| Surface pattern | image84 | image85 |
-| Part geometry | image72 | image73 |
-| Target state | image76 | image77 |
-| Component configuration | image60 | image61 |
-| Context relation | image64 | image65 |
+| Color | image80 | image81 |
+| Material | image88 | image70 |
+| Surface pattern | image85 | image84 |
+| Part geometry | image73 | image72 |
+| Target state | image77 | image76 |
+| Component configuration | image61 | image60 |
+| Context relation | image65 | image64 |
 
 Other supplied images are from the owner's image-pair document or PPT. Supplementary instructions describe the displayed pairs; they are not recovered dataset annotations.
 
-## New supplementary material targets
+## Supplementary material references
 
-Generated with the built-in image-generation tool in edit mode. The original references are retained. These three targets are illustrative additions for the website, not AGNBench samples or experimental results. Each corresponding card identifies the generated target. Output files are in `static/images/examples/`:
+The supplied photographs serve as targets. Each generated edit serves as its paired reference. Gallery instructions describe the change from reference to target. The asset-generation prompts below describe the opposite direction. Output files are in `static/images/examples/`:
 
-| Reference | Generated target |
+| Target photograph | Generated reference |
 | --- | --- |
 | `ppt-69.webp` | `material-gray-leather.webp` |
 | `ppt-68.webp` | `material-brown-linen.webp` |
@@ -52,23 +52,23 @@ The prompts state intended invariants. Generated images are illustrative edits a
 
 ## Additional color and geometry examples
 
-The Color category no longer contains the jacket pair. Each category now contains four examples. The two new Color targets and one new Part Geometry target below were generated using the built-in image-generation tool in edit mode. They are labeled as supplementary generated examples on the page, and are not benchmark samples.
+The Color category no longer contains the jacket pair. Each category now contains four examples. The two Color references and one Part Geometry reference below were generated using the built-in image-generation tool in edit mode. They are labeled as supplementary generated examples on the page, and are not benchmark samples.
 
 ### color-blue-chair
 
-Source: the supplied PPT media `image69.png`. Saved target: `static/images/examples/color-blue-chair.webp`.
+Source: the supplied PPT media `image69.png`. Generated reference: `static/images/examples/color-blue-chair.webp`.
 
 Use case: precise-object-edit. Asset type: supplementary academic example. Input: supplied original scene photograph, edit target. Change only the gray upholstery of the armchair to a deep muted blue. Preserve the exact woven upholstery texture, tiny original fabric pattern, all seams, folds, silhouette, shape, cushion dimensions and material. Keep the white monogram pillow, blue throw, background, lighting, shadows, camera and original reconstruction texture unchanged. This is a COLOR-only example, not a material edit. No new objects, no labels, no outlines or bounding boxes. Same 4:3 framing, full scene.
 
 ### color-navy-bedding
 
-Source: the supplied PPT media `image30.png`. Saved target: `static/images/examples/color-navy-bedding.webp`.
+Source: the supplied PPT media `image30.png`. Generated reference: `static/images/examples/color-navy-bedding.webp`.
 
 Use case: precise-object-edit. Asset type: supplementary academic example. Input: supplied original scene photograph, edit target. Change only the charcoal-gray duvet and the two charcoal-gray pillowcases to dark navy blue. Preserve the identical woven linen texture, exact duvet folds, pillow geometry, bed structure, all shapes and materials. Keep the wooden bed frame, headboard, wall art, lamp, room, camera, lighting and shadows unchanged. The duvet must remain plain woven fabric, no quilting, no new pattern. This is a COLOR-only academic example. Retain the original camera viewpoint and scene reconstruction appearance, no text, no bounding boxes or frames. Same 4:3 framing.
 
 ### geometry-square-arms
 
-Source: the supplied PPT media `image82.png`. Saved target: `static/images/examples/geometry-square-arms.webp`.
+Source: the supplied PPT media `image82.png`. Generated reference: `static/images/examples/geometry-square-arms.webp`.
 
 Use case: precise-object-edit. Asset type: supplementary academic example. Input: supplied original scene photograph, edit target. Change ONLY the geometry of the brown sofa armrests: replace their rounded rolled cross-section with clearly squared box-shaped armrests. Keep the sofa color the exact same brown and retain the identical upholstery material and texture. Preserve the sofa location, seat cushions, back cushions, both decorative pillows, sofa overall scale, and leg positions. Preserve the entire room, tables, other chair, wall pictures, floor, viewpoint, lighting and shadows. A controlled PART-GEOMETRY edit with no color or material change. No labels, outlines, bounding boxes or extra objects. Same full scene 4:3 framing.
 

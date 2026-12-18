@@ -1,5 +1,5 @@
 {
-  "baseline": "Our Baseline",
+  "baseline": "Earlier baseline run (55.6% SR)",
   "evaluation_episodes": 979,
   "scenes": 36,
   "successes": 544,

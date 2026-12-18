@@ -1,6 +1,6 @@
 # Failure analysis provenance
 
-The failure analysis reports **Our Baseline** on the full, fixed evaluation set of **979 episodes in 36 scenes**. It is separate from the supplemental generated image examples. The analysis uses recorded simulation evidence and does not synthesize trajectories or observations.
+The failure analysis reports **an earlier baseline run (55.6% SR)** on the full, fixed evaluation set of **979 episodes in 36 scenes**. It is separate from the supplemental generated image examples. The analysis uses recorded simulation evidence and does not synthesize trajectories or observations.
 
 ## Counts and denominator
 
@@ -23,7 +23,7 @@ The two confirmation/selection groups total 352/435 (80.9%). Within the 328 unco
 
 The primary visibility threshold is 0.1% of the observation area in at least one input frame. Correct repeated identification requires at least two accepted correct target support points within 24 steps. The primary-label hierarchy prioritizes repeated correct identification, then accepted wrong instances, then effective target visibility. The source also records overlapping evidence separately; those overlapping stage counts are not summed in the chart.
 
-The evaluation has a 1,000-step budget and a 1 m success-region threshold relative to valid target viewpoints. Its metrics and success outcomes match the manuscript baseline according to the supplied historical comparison. These added analyses do not replace the original manuscript result tables.
+The evaluation has a 1,000-step budget and a 1 m success-region threshold relative to valid target viewpoints. The failure shares and recorded cases describe this earlier run. The final manuscript reports 62.6% SR and 28.1% SPL for its full baseline.
 
 ## Representative episodes
 

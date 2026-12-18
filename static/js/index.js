@@ -70,8 +70,8 @@ AGNAV_CATEGORIES.forEach((category) => {
 
     const pair = document.createElement('div');
     pair.className = 'example-pair';
-    const referencePath = example.refPath || (example.paper ? `static/images/examples/paper-${category.id}-reference.webp` : examplePath(example.ref));
-    const targetPath = example.targetPath || (example.paper ? `static/images/examples/paper-${category.id}-target.webp` : examplePath(example.target));
+    const referencePath = example.refPath || examplePath(example.ref);
+    const targetPath = example.targetPath || examplePath(example.target);
     pair.append(
       imageButton(referencePath, example.altRef, 640, 480, `Enlarge ${category.name.toLowerCase()} reference image ${index + 1}`),
       imageButton(targetPath, example.altTarget, 640, 480, `Enlarge ${category.name.toLowerCase()} target image ${index + 1}`)
@@ -87,7 +87,7 @@ AGNAV_CATEGORIES.forEach((category) => {
     if (example.generated) {
       const note = document.createElement('span');
       note.className = 'example-source';
-      note.textContent = `Supplementary ${category.id === 'geometry' ? 'geometry' : category.id} edit · AI-generated target`;
+      note.textContent = `Supplementary ${category.id === 'geometry' ? 'geometry' : category.id} edit · AI-generated reference`;
       instruction.append(note);
     }
     article.append(labels, pair, instruction);
