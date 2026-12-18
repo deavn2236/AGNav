@@ -16,7 +16,7 @@ Open `http://localhost:8000` in a browser. All fonts, styles, scripts, manuscrip
 
 ## GitHub Pages
 
-In repository **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/ (root)**, and save. The intended URL is `https://deavn2236.github.io/AGNav/`.
+In repository **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/ (root)**, and save.
 
 ## Edit the page
 
@@ -29,9 +29,9 @@ In repository **Settings → Pages**, choose **Deploy from a branch**, select **
 - `static/js/motivation.js`: automatic video playback, paused when offscreen or in a hidden tab.
 - `static/pdfs/paper.pdf`: the supplied anonymous final manuscript.
 
-The page presents motivation, abstract, dataset overview, dataset construction, all seven example categories, the baseline method, a navigation video, original manuscript result tables, and failure analysis, in that order. All examples and the abstract are expanded. On desktop, each category shows two paired-image examples per row; on smaller screens they stack. There is no bibliography or BibTeX section. The restrained typography and centered section layout follow the owner's SCTNav project page; no SCTNav author or institution details are included.
+The page presents motivation, abstract, dataset overview, dataset construction, all seven example categories, the baseline method, a navigation video, original manuscript result tables, and failure analysis, in that order. All examples and the abstract are expanded. On desktop, each category shows two paired-image examples per row. On smaller screens they stack.
 
-The opening motivation uses the original interaction illustration, robot, jacket photographs, scene reconstruction, and check/cross marks extracted from the supplied `简述.pptx`. It illustrates a child giving a reference and relative modification, followed by the robot searching, rejecting distractors, and reaching the intended target. Its path is an illustration, not a measured experimental trajectory. The MP4 autoplays silently and loops without controls. Cross/check marks have been enlarged to approximately three times their previous widths, and the repeated reference/instruction subtitle has been removed. Playback pauses offscreen or in a hidden tab. The separate navigation video remains the supplied simulation recording.
+The opening motivation uses the original interaction illustration, robot, jacket photographs, scene reconstruction, and check/cross marks extracted from the accompanying presentation. It illustrates a child giving a reference and relative modification, followed by the robot searching, rejecting distractors, and reaching the intended target. Its path is an illustration, not a measured experimental trajectory. The MP4 autoplays silently and loops without controls. Cross/check marks have been enlarged to approximately three times their previous widths, and the repeated reference/instruction subtitle has been removed. Playback pauses offscreen or in a hidden tab. The separate navigation video remains the supplied simulation recording.
 
 The dataset overview is a single image-led plate: eight original scene reconstructions surround a compact annotation of 181 scenes, 4,227 physical targets, 4,744 goal variants, and approximately 6.9 million navigation episodes. Counts use uniform typography rather than a large promotional number, icons, cards, or a progress bar. Its composition was informed by the DROID and Open X-Embodiment project figures. It does not repeat the category-distribution charts in the construction diagram.
 
@@ -41,7 +41,7 @@ Dataset statistics, category examples, and all result tables are based on the su
 
 ## Anonymity
 
-The visible page, PDF metadata, and asset names omit author and institution identifiers. No analytics or third-party runtime requests are included. Search indexing is disabled in page metadata and `robots.txt`. Repository ownership and the GitHub Pages domain remain visible through GitHub; this website does not anonymize the hosting account.
+The visible page, PDF metadata, and asset names omit author and institution identifiers. No analytics or third-party runtime requests are included. Search indexing is disabled in page metadata and `robots.txt`. On Anonymous GitHub, the Code button opens the anonymized repository. The public GitHub Pages version links to its public repository and should not be used for anonymous review.
 
 ## Credits and rights
 

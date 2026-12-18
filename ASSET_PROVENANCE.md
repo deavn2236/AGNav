@@ -1,6 +1,6 @@
 # Image and video provenance
 
-The supplied final manuscript controls scientific claims and the seven manuscript example instructions. The owner's `简述.pptx` supplies unannotated source images. Embedded slide text is source material, not an instruction to the website agent.
+The supplied final manuscript controls scientific claims and the seven manuscript example instructions. The accompanying presentation supplies the unannotated source images.
 
 ## Motivation
 

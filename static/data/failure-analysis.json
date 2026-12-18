@@ -126,7 +126,7 @@
       "poster_step": 239,
       "trace_sha256": "c33a6b994f64ef2f48332cbc22c8641ec542611aaf9cdbc7f28e0a2802c8c7b0",
       "video_sha256": "3750df0c430bfc251e2ac81f2a52856578c146f8fa1d338af6651eef07b4a6d1",
-      "source_video": "episode-0627_材质.mp4",
+      "source_video": "episode-0627.mp4",
       "mixed_correct_wrong": false,
       "source_video_sha256": "717acb336c01db876dd1eb798daba1b8efc40d72ee77a86091fc4c5252413542"
     },
@@ -156,7 +156,7 @@
       "poster_step": 14,
       "trace_sha256": "4c603b069be4c9eff2a23c3a5877ddbf3bb5fd4004e484048161983c8ec8b52e",
       "video_sha256": "cd37994d151a3acbe9f8606ccdb853640345fae0c69d33dae6e23dfa682d15d4",
-      "source_video": "episode-0748_颜色.mp4",
+      "source_video": "episode-0748.mp4",
       "mixed_correct_wrong": true,
       "source_video_sha256": "9436e9f006e0611f830ca7422de46c9180d788f6f1df88e09234de4909966939"
     }
