@@ -35,7 +35,8 @@ p { margin-bottom: 1rem; }
 .publication-links { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .button { height: auto; padding: 9px 20px; border-radius: 8px; font-size: .95rem; font-weight: 600; box-shadow: none; }
 .button.is-dark { color: #fff; background: var(--ink); border-color: var(--ink); }
-.button.is-dark:hover { background: #334155; border-color: #334155; }
+.button.is-dark:hover:not(:disabled) { background: #334155; border-color: #334155; }
+.publication-links .button.is-dark:disabled { color: var(--body); background: #f1f5f9; border-color: var(--line); opacity: 1; cursor: default; }
 .button svg { height: 18px; width: 18px; stroke: currentColor; fill: none; stroke-width: 1.6; margin-right: 9px; }
 .section-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px 22px; margin: 20px 0 42px; font-size: .875rem; }
 .section-nav a { color: var(--muted); }
@@ -187,6 +188,12 @@ dialog p { font-size: .875rem; color: var(--muted); margin: 12px 0 0; }
   dialog { padding: 15px; max-width: 96vw; }
   .dialog-toolbar { gap: 15px; }
   .dialog-close { padding: 4px 10px; }
+}
+
+@media (max-width: 480px) {
+  .publication-links { gap: 6px; }
+  .publication-links .button { font-size: .8125rem; padding: 9px clamp(5px, 2.5vw, 12px); }
+  .publication-links .button svg { display: none; }
 }
 
 /* Framed pairs and a category color connect every image to its instruction. */

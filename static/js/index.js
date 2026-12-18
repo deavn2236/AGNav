@@ -2,21 +2,6 @@
 
 const $ = (selector) => document.querySelector(selector);
 
-// Keep the repository link on the current host's review or public version.
-// Unknown hosts and previews retain the local README link.
-function linkProjectRepository({ hostname, pathname }) {
-  const link = $('#project-code');
-  if (hostname === 'anonymous.4open.science') {
-    const review = pathname.match(/^\/w\/([\w.-]+)\//);
-    if (review) link.href = `/r/${review[1]}/`;
-  } else {
-    const owner = hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
-    const project = pathname.match(/^\/([\w.-]+)\//);
-    if (owner && project) link.href = `https://github.com/${owner[1]}/${project[1]}`;
-  }
-}
-if (window.location) linkProjectRepository(window.location);
-
 function imageButton(path, alt, width, height, label) {
   const button = document.createElement('button');
   button.type = 'button';
